@@ -1,5 +1,19 @@
 # Moodify technical report
 
+## Experiment 05 · Mixer and public demo dashboard
+
+The mixer combines photo presets, source selection and an editable request. Motion follows the system preference and stops offscreen. This revision removes the pause control and roadmap from Experiment 04.
+
+Overview counts catalog tags directly. Architecture runs three sample requests through the browser matcher. Benchmarks displays Experiment 02 timings, four targeted filter checks and ten complex requests. All ten still needed clarification on replay. These results describe the public demo only.
+
+In site/app.js, update the snapshot precision and ndcg fields after collecting listener judgments. Publish the labeled sample size, relevance threshold, graded gains and handling of short results with the scores. Null means unmeasured.
+
+### Visual review
+
+The first pass had cramped mobile headers and a text-only architecture panel. The second exposed a clipped track title in the interactive trace. The third fixed that title and added segmented test counts. Chrome checks covered widths of 320, 375, 768 and 1280 pixels with no horizontal page overflow. Motion and interaction tests ran at 375 and 1280 pixels.
+
+Subjective design scores out of ten for hierarchy, readability and consistency across the page were 9.3 for the hero, 9.1 for the mixer, 9.2 for overview, 9.0 for architecture, 9.0 for benchmarks and 9.1 overall. These are self-review scores. Listener evaluation is pending.
+
 ## Experiment 04 · Homepage orbit and performance panel
 
 The homepage streams 16 photographs around a record on wide screens and nine on narrow phones. The loop stops when the scene leaves the viewport, the tab is hidden or the visitor pauses it. Reduced motion starts the page paused. The performance panel uses the measurements and duplicate handling caveat from Experiment 02. Roadmap entries describe future work.

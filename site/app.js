@@ -28,7 +28,7 @@ function select(id){
   for(const button of document.querySelectorAll('.tabs button'))button.setAttribute('aria-pressed',button.id===id)
   $('#view').hidden=id!=='sample'
   $('#songs').hidden=id==='sample'
-  $('#note').textContent=id==='sample'?'Preview the tracks or add your own list.':'Up to 500 entries. Only titles in the sample catalog can match.'
+  $('#note').textContent=id==='sample'?'':'Up to 500 entries. Only titles in the sample catalog can match.'
   reset()
   if(id!=='sample')$('#songs').focus()
 }
@@ -233,7 +233,7 @@ try{
 // The back half of the ellipse passes behind the LP. Small screens use fewer
 // covers, keeping the same loop speed without crowding the record.
 function studio(){
-  const stage=$('.carousel'), button=$('#pause'), panel=$('.panel')
+  const stage=$('.carousel'), panel=$('.panel')
   const tiles=[35,1,8,46,55,17,0,15,38,58,39,51,4,36,24,52].map((index,i)=>{
     const tile=el('img','')
     tile.alt=''
@@ -266,10 +266,6 @@ function studio(){
   function sync(){
     cancelAnimationFrame(frame)
     previous=0
-    const label=paused?'Play animation':'Pause animation'
-    button.title=label
-    button.setAttribute('aria-label',label)
-    button.classList.toggle('paused',paused)
     if(active&&!paused&&!document.hidden)frame=requestAnimationFrame(spin)
   }
   function resize(){
@@ -281,17 +277,88 @@ function studio(){
   new ResizeObserver(resize).observe(stage)
   new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(stage)
   document.addEventListener('visibilitychange',sync)
-  button.onclick=()=>{paused=!paused;sync()}
   function tilt(){
     const visible=(innerHeight-$('#benchmarks').getBoundingClientRect().top)/Math.min(innerHeight*.86,560)
     const remaining=reduce.matches||paused?0:1-Math.max(0,Math.min(1,visible))
     panel.style.transform='perspective(1100px) rotateX('+remaining*20+'deg) scale('+(1-.09*remaining)+')'
   }
-  button.addEventListener('click',tilt)
+
   reduce.addEventListener('change',()=>{paused=reduce.matches;sync();tilt()})
   addEventListener('scroll',tilt,{passive:true})
   addEventListener('resize',tilt)
   tilt()
   sync()
 }
-if(catalog.length)studio()
+
+$('#examples').onclick=()=>setMood('Calm, no rap')
+const sections=[...document.querySelectorAll('.labnav button')]
+for(const button of sections)button.onclick=()=>{
+  for(const item of sections){
+    const selected=button===item
+    item.setAttribute('aria-pressed',selected)
+    document.getElementById(item.getAttribute('aria-controls')).hidden=!selected
+  }
+}
+function lab(){
+  const queries=document.querySelectorAll('#queries button')
+  for(const button of queries)button.onclick=()=>{
+    for(const item of queries)item.setAttribute('aria-pressed',item===button)
+    const songs=baseline(catalog,button.textContent,catalog)
+    const cover=el('img','')
+    cover.alt=''
+    cover.src=songs[0].cover
+    $('#flow').replaceChildren(el('span',catalog.length+' tracks'),el('span','→'),el('span',songs.length+' matches'),el('span','→'),cover,el('span','1. '+songs[0].title))
+  }
+  queries[0].click()
+  const count=tag=>catalog.filter(s=>s.tags.includes(tag)).length
+  $('#size').textContent=catalog.length+' tracks'
+  $('#tags').textContent=new Set(catalog.flatMap(s=>s.tags)).size
+  for(const i of [0,28,36,17,24,8]){
+    const art=el('img','')
+    art.alt=''
+    art.src=catalog[i].cover
+    $('#collage').append(art)
+  }
+  const parts=['hindi','english','instrumental']
+  const ring=$('.donut')
+  let offset=0
+  for(const [i,key] of parts.entries()){
+    const n=count(key)
+    const line=el('div',key+' ')
+    line.append(el('span',n))
+    $('#languages').append(line)
+    offset+=100*n/catalog.length
+    ring.style.setProperty('--end'+i,offset+'%')
+  }
+  const moods=['energetic','romantic','calm','happy','dreamy','sad']
+  const peak=Math.max(...moods.map(count))
+  function bar(selector,name,value,fraction){
+    const line=el('div','')
+    const fill=el('span','')
+    fill.style.setProperty('--fill',fraction*100+'%')
+    line.append(el('span',name),fill,el('span',value))
+    $(selector).append(line)
+  }
+  for(const key of moods)bar('#moods',key,count(key),count(key)/peak)
+  // Published Experiment 02 snapshot. Leave listener metrics null until judged.
+  const snapshot={times:[['65 · median',.320],['500 · median',1.225],['500 · p95',2.359]],complex:'0 / 10',rules:'4 / 4',precision:null,ndcg:null}
+  for(const [label,value] of snapshot.times)bar('#times',label,value.toFixed(3),value/Math.max(...snapshot.times.map(row=>row[1])))
+  for(const key of ['complex','rules','precision','ndcg']){
+    const field=document.getElementById(key)
+    field.textContent=snapshot[key]??'Awaiting ratings'
+    if(key==='complex'||key==='rules'){
+      const [passed,total]=snapshot[key].split('/').map(Number)
+      const segments=el('div','')
+      segments.className='segments'
+      segments.setAttribute('aria-hidden','true')
+      for(let i=0;i<total;i++){
+        const segment=el('span','')
+        if(i<passed)segment.className='passed'
+        segments.append(segment)
+      }
+      field.after(segments)
+    }
+    field.classList.toggle('pending',snapshot[key]==null)
+  }
+}
+if(catalog.length){studio();lab()}
