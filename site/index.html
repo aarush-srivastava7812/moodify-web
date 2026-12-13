@@ -8,26 +8,28 @@
 <title>Moodify — Find your groove</title>
 <link rel="icon" href="sleeve.svg">
 <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=studio2">
 </head>
 <body>
 <header>
   <a class="brand" href="./"><i aria-hidden="true"></i>Moodify</a>
-  <nav><button id="help"><svg><use href="#question"/></svg>How it works</button><a href="https://github.com/aarush-srivastava7812/moodify-web"><svg><use href="#code"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav>
+  <nav><button id="help">How it works</button><a href="#benchmarks">Benchmarks</a><a class="repo" href="https://github.com/aarush-srivastava7812/moodify-web"><svg><use href="#code"/></svg>GitHub ↗</a></nav>
 </header>
 <main>
   <section class="hero">
     <div class="copy">
-      <small><svg><use href="#wave"/></svg> Playlist mixer</small>
+      <small><svg><use href="#wave"/></svg> 65 tracks · Hindi &amp; English</small>
       <h1>Find your <em>groove.</em></h1>
-      <p>Start with your songs or our sample list. Pick a mood and get a mix you can take with you.</p>
+      <p>Pick a mood and filter songs from our catalog or your own list. Export the matches as a CSV or find them on Spotify.</p>
+      <div class="actions"><a class="chrome" href="#mixer">Make a mix <svg><use href="#arrow"/></svg></a><button id="pause" aria-label="Pause animation" title="Pause animation"><span></span></button></div>
     </div>
-    <div class="turntable" aria-hidden="true">
-      <div class="disc"><div>MOODIFY<br><span>33 ⅓</span></div></div>
-      <div class="jacket"><img src="summit.jpg" alt="" fetchpriority="high"><span>MOODIFY &nbsp; / &nbsp; VOL. 01</span></div>
+    <div class="carousel" aria-hidden="true">
+      <div class="rail"></div>
+      <div class="disc"><div>MOODIFY<span>33 ⅓</span></div></div>
+      <div class="stream"></div>
     </div>
   </section>
-  <form id="mixer">
+  <form id="mixer" tabindex="-1">
     <section>
       <h2><b>1</b>Your music</h2>
       <div class="tabs" role="group" aria-label="Song source">
@@ -71,6 +73,27 @@
     <details id="missing"><summary></summary><ul></ul></details>
     <ol></ol>
   </section>
+  <section id="benchmarks">
+    <small>Behind the mix &nbsp; / &nbsp; 01</small>
+    <h2>How fast is the <em>filter?</em></h2>
+    <div class="panel">
+      <div class="top"><h3>Performance</h3><a href="https://github.com/aarush-srivastava7812/moodify-web/blob/main/report/2026-12-13-workspace.md">Read the report ↗</a></div>
+      <div class="stats">
+        <article>65 rows<strong>0.320 <span>ms</span></strong>Median time</article>
+        <article>500 rows<strong>1.225 <span>ms</span></strong>Median time</article>
+        <article>500 rows<strong>2.359 <span>ms</span></strong>95th percentile</article>
+      </div>
+      <p>100 local runs with 65 distinct tracks. The 500-row test repeats songs. Times include parsing, matching and filtering, and exclude network and rendering.</p>
+    </div>
+  </section>
+  <section class="road">
+    <small>Roadmap &nbsp; / &nbsp; 02</small>
+    <h2>Next on the <em>record.</em></h2>
+      <p>Today’s demo recognizes 65 hand-tagged songs and short mood requests. Here’s what we’re planning next.</p>
+    <details><summary>Conversational moods <span>Planned</span></summary><p>Describe a change in energy over time in English or Hinglish. Our current parsers requested clarification on all ten <a href="https://github.com/aarush-srivastava7812/moodify-web/blob/main/tests/complex.json">complex test prompts ↗</a>.</p></details>
+    <details><summary>Audio matching <span>Planned</span></summary><p>Use recordings cleared for analysis to distinguish rhythm, vocals and musical texture across a larger catalog.</p></details>
+    <details><summary>Spotify export <span>Exploring</span></summary><p>Save mixes directly to a playlist if platform access permits. For now, export a CSV or select a track to search Spotify.</p></details>
+  </section>
 </main>
 <footer><span><svg><use href="#lock"/></svg><span id="mode">Browser demo</span></span><a href="https://github.com/aarush-srivastava7812/moodify-web/issues">Send feedback ↗</a></footer>
 <dialog aria-labelledby="dialogTitle"><div class="top"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="info"></div></dialog>
@@ -92,5 +115,5 @@
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 4 3l5 7q1 2 3 2h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 </defs></svg>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=studio2"></script>
 </body></html>

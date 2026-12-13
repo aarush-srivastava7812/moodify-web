@@ -1,5 +1,11 @@
 # Moodify technical report
 
+## Experiment 04 · Homepage orbit and performance panel
+
+The homepage streams 16 photographs around a record on wide screens and nine on narrow phones. The loop stops when the scene leaves the viewport, the tab is hidden or the visitor pauses it. Reduced motion starts the page paused. The performance panel uses the measurements and duplicate handling caveat from Experiment 02. Roadmap entries describe future work.
+
+The motion test now verifies changes in tile position, pause and resume at 1280 and 375 pixels. A fixed 350 ms initial check failed on one run. The retained test waits for an actual transform change with a timeout. This checks movement without claiming a guaranteed frame rate.
+
 [Experiment 01 · Browser baseline and title lookup](2026-12-13.md)
 
 [Experiment 02 · Responsive workspace and complex requests](2026-12-13-workspace.md)

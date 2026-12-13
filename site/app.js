@@ -229,3 +229,69 @@ try{
   $('#mode').textContent=remote?'Private service · Sample catalog':'Your list stays in this browser'
   reset()
 }catch{msg('Could not load the catalog. Refresh to retry.')}
+
+// The back half of the ellipse passes behind the LP. Small screens use fewer
+// covers, keeping the same loop speed without crowding the record.
+function studio(){
+  const stage=$('.carousel'), button=$('#pause'), panel=$('.panel')
+  const tiles=[35,1,8,46,55,17,0,15,38,58,39,51,4,36,24,52].map((index,i)=>{
+    const tile=el('img','')
+    tile.alt=''
+    tile.src=i===0?'summit.jpg':catalog[index].cover
+    tile.decoding='async'
+    return tile
+  })
+  $('.stream').append(...tiles)
+  let phase=.18, previous=0, frame=0, active=true, paused=reduce.matches
+  let width,height
+  function paint(){
+    const n=width<570?9:width<850?12:tiles.length
+    for(let i=0;i<tiles.length;i++){
+      const tile=tiles[i]
+      if(i>=n){tile.hidden=true;continue}
+      tile.hidden=false
+      const t=phase+2*Math.PI*i/n, z=Math.sin(t), x=Math.cos(t)
+      const size=.79+.26*z
+      tile.style.transform='translate(-50%,-50%) translate3d('+x*width*.435+'px,'+(z*height*.326-x*height*.06)+'px,0) perspective(450px) rotateY('+(-x*47)+'deg) rotateZ('+(x*8)+'deg) scale('+size+')'
+      tile.style.zIndex=String(101+Math.round(90*z))
+    }
+    $('.disc').style.transform='rotate('+phase*170+'deg)'
+  }
+  function spin(now){
+    if(previous)phase+=Math.min(now-previous,60)*Math.PI/19000
+    previous=now
+    paint()
+    frame=requestAnimationFrame(spin)
+  }
+  function sync(){
+    cancelAnimationFrame(frame)
+    previous=0
+    const label=paused?'Play animation':'Pause animation'
+    button.title=label
+    button.setAttribute('aria-label',label)
+    button.classList.toggle('paused',paused)
+    if(active&&!paused&&!document.hidden)frame=requestAnimationFrame(spin)
+  }
+  function resize(){
+    width=stage.clientWidth
+    height=stage.clientHeight
+    paint()
+  }
+  resize()
+  new ResizeObserver(resize).observe(stage)
+  new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(stage)
+  document.addEventListener('visibilitychange',sync)
+  button.onclick=()=>{paused=!paused;sync()}
+  function tilt(){
+    const visible=(innerHeight-$('#benchmarks').getBoundingClientRect().top)/Math.min(innerHeight*.86,560)
+    const remaining=reduce.matches||paused?0:1-Math.max(0,Math.min(1,visible))
+    panel.style.transform='perspective(1100px) rotateX('+remaining*20+'deg) scale('+(1-.09*remaining)+')'
+  }
+  button.addEventListener('click',tilt)
+  reduce.addEventListener('change',()=>{paused=reduce.matches;sync();tilt()})
+  addEventListener('scroll',tilt,{passive:true})
+  addEventListener('resize',tilt)
+  tilt()
+  sync()
+}
+if(catalog.length)studio()
