@@ -1,0 +1,30 @@
+# Moodify
+
+[Try the free web demo](https://aarush-srivastava7812.github.io/moodify-web/site/) · [Technical report](report/README.md) · [Benchmarks](report/2026-12-13.md) · [Feedback](https://github.com/aarush-srivastava7812/moodify-web/issues)
+
+Find tracks in your own list by mood. Start with the sample and try **energetic, no rap** or **sukoon wale Hindi gaane**.
+
+![Moodify desktop demo](report/desktop.png)
+
+## What's available
+
+- Paste titles or Title - Artist pairs, one per line. Upload TXT, CSV with title and artist columns, or a JSON array of titles or objects. Maximum 500 entries and 500 KB per file.
+- Compare against 65 hand-tagged recordings. Inspect unmatched entries. Duplicate matches count once.
+- Try **calm, no title "Yellow"** or **calm, no artist "Coldplay"**. Put mood words first and restrictions last. The help dialog lists supported tags.
+- Open Spotify search links and export the mix as CSV. No login, analytics or server upload in the static build.
+
+The public edition includes the browser client, a small reference matcher, an editorial fixture and a reproducible benchmark. The separate recommendation service is private. The demo does not analyze audio, read Spotify playlists or infer the mood of unknown songs.
+
+## Run locally
+
+Serve the site directory with any static HTTP server. For example, run the following from the repository root and visit http://localhost:8000.
+
+    python -m http.server 8000 --bind 127.0.0.1 --directory site
+
+Run correctness checks and timings with Node 22 or newer. No npm dependencies are required.
+
+    node tests/bench.mjs
+
+## Report a problem
+
+Include the mood, a short public example and the result you expected. Please leave personal playlists and credentials out of issues.

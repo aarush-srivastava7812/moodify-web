@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodify — Your playlist, tuned to you</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><a class="brand" href="./"><i aria-hidden="true"></i>Moodify</a>
+<nav><button id="help">How it works</button><a href="https://github.com/aarush-srivastava7812/moodify-web">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>01 / PLAYLIST MIXER</small>
+<h1>Find your <em>groove.</em></h1>
+<p>Bring your songs. Describe the mood.<br>Get a mix from your own list.</p></div>
+<img src="record.svg" alt="">
+</section>
+<form id="mixer">
+<section><h2><b>1</b>Your music</h2>
+<div class="tabs" role="group" aria-label="Song source">
+<button type="button" id="sample" aria-pressed="true">Sample list</button>
+<button type="button" id="paste" aria-pressed="false">Paste songs</button>
+<button type="button" id="upload" aria-pressed="false">Upload file</button>
+</div>
+<div id="crate"><img src="sleeve.svg" alt=""><div><strong>Across the dial</strong><p id="count">Loading sample…</p></div>
+<button type="button" id="view">View</button></div>
+<textarea id="songs" hidden aria-label="Songs, one per line" placeholder="One song per line, e.g.&#10;Zinda - Siddharth Mahadevan&#10;Blinding Lights - The Weeknd"></textarea>
+<input hidden id="file" type="file" accept=".txt,.csv,.json">
+<p id="note">Try the curated collection or add your own list.</p>
+</section>
+<section><h2><b>2</b>Your mood</h2>
+<textarea id="mood" maxlength="400" required aria-label="Your mood" placeholder="Try “Energetic and uplifting, no rap” or “Sukoon wale Hindi gaane”"></textarea>
+<div class="chips"><button type="button" data-q="Energetic and uplifting">Energy boost</button><button type="button" data-q="Calm and dreamy">Slow down</button><button type="button" data-q="Happy and romantic">In love</button></div>
+<button id="mix" disabled>Find my mix <span>→</span></button>
+</section>
+</form>
+<p id="status" role="status"></p>
+<section id="results" hidden><div class="top"><h2 tabindex="-1" id="heading">Your mix</h2><button id="save">Export CSV ↓</button></div><p id="summary"></p><ol></ol><details id="missing"><summary></summary><ul></ul></details></section>
+</main>
+<footer><span id="mode">Browser demo</span><a href="https://github.com/aarush-srivastava7812/moodify-web/issues">Send feedback ↗</a></footer>
+<dialog><button id="close" aria-label="Close">×</button><h2 id="dialogTitle"></h2><div id="info"></div></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
