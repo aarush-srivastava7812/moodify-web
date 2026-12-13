@@ -24,6 +24,9 @@ Serve the site directory with any static HTTP server. For example, run the follo
 Run correctness checks and timings with Node 22 or newer. No npm dependencies are required.
 
     node tests/bench.mjs
+    node tests/complex.mjs
+
+The [ten complex English and Hinglish prompts](tests/complex.json) track the current limits of the parsers. Both editions requested clarification on all ten in the [second experiment](report/2026-12-13-workspace.md). The check flags newly returned lists for review. Getting a list back alone does not establish that its exclusions, emotional arc or track order are correct.
 
 ## Report a problem
 

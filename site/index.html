@@ -1,41 +1,88 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moodify — Your playlist, tuned to you</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ec">
+<meta name="description" content="Make a mix from your own list or explore 65 handpicked songs. Try simple English and Hinglish mood filters, then export a CSV.">
+<title>Moodify — Find your groove</title>
+<link rel="icon" href="sleeve.svg">
+<link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-</head><body>
-<header><a class="brand" href="./"><i aria-hidden="true"></i>Moodify</a>
-<nav><button id="help">How it works</button><a href="https://github.com/aarush-srivastava7812/moodify-web">GitHub ↗</a></nav></header>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><i aria-hidden="true"></i>Moodify</a>
+  <nav><button id="help"><svg><use href="#question"/></svg>How it works</button><a href="https://github.com/aarush-srivastava7812/moodify-web"><svg><use href="#code"/></svg>GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
 <main>
-<section class="hero">
-<div><small>01 / PLAYLIST MIXER</small>
-<h1>Find your <em>groove.</em></h1>
-<p>Bring your songs. Describe the mood.<br>Get a mix from your own list.</p></div>
-<img src="record.svg" alt="">
-</section>
-<form id="mixer">
-<section><h2><b>1</b>Your music</h2>
-<div class="tabs" role="group" aria-label="Song source">
-<button type="button" id="sample" aria-pressed="true">Sample list</button>
-<button type="button" id="paste" aria-pressed="false">Paste songs</button>
-<button type="button" id="upload" aria-pressed="false">Upload file</button>
-</div>
-<div id="crate"><img src="sleeve.svg" alt=""><div><strong>Across the dial</strong><p id="count">Loading sample…</p></div>
-<button type="button" id="view">View</button></div>
-<textarea id="songs" hidden aria-label="Songs, one per line" placeholder="One song per line, e.g.&#10;Zinda - Siddharth Mahadevan&#10;Blinding Lights - The Weeknd"></textarea>
-<input hidden id="file" type="file" accept=".txt,.csv,.json">
-<p id="note">Try the curated collection or add your own list.</p>
-</section>
-<section><h2><b>2</b>Your mood</h2>
-<textarea id="mood" maxlength="400" required aria-label="Your mood" placeholder="Try “Energetic and uplifting, no rap” or “Sukoon wale Hindi gaane”"></textarea>
-<div class="chips"><button type="button" data-q="Energetic and uplifting">Energy boost</button><button type="button" data-q="Calm and dreamy">Slow down</button><button type="button" data-q="Happy and romantic">In love</button></div>
-<button id="mix" disabled>Find my mix <span>→</span></button>
-</section>
-</form>
-<p id="status" role="status"></p>
-<section id="results" hidden><div class="top"><h2 tabindex="-1" id="heading">Your mix</h2><button id="save">Export CSV ↓</button></div><p id="summary"></p><ol></ol><details id="missing"><summary></summary><ul></ul></details></section>
+  <section class="hero">
+    <div class="copy">
+      <small><svg><use href="#wave"/></svg> Playlist mixer</small>
+      <h1>Find your <em>groove.</em></h1>
+      <p>Start with your songs or our sample list. Pick a mood and get a mix you can take with you.</p>
+    </div>
+    <div class="turntable" aria-hidden="true">
+      <div class="disc"><div>MOODIFY<br><span>33 ⅓</span></div></div>
+      <div class="jacket"><img src="summit.jpg" alt="" fetchpriority="high"><span>MOODIFY &nbsp; / &nbsp; VOL. 01</span></div>
+    </div>
+  </section>
+  <form id="mixer">
+    <section>
+      <h2><b>1</b>Your music</h2>
+      <div class="tabs" role="group" aria-label="Song source">
+        <button type="button" id="sample" aria-pressed="true"><svg><use href="#stack"/></svg>Sample list</button>
+        <button type="button" id="paste" aria-pressed="false"><svg><use href="#clip"/></svg>Paste songs</button>
+        <button type="button" id="upload" aria-pressed="false"><svg><use href="#up"/></svg>Upload file</button>
+      </div>
+      <button type="button" id="view" disabled>
+        <span class="stack"><img src="sleeve.svg" alt=""></span>
+        <span><strong>Across the dial</strong><span id="count">Loading sample…</span></span>
+        <svg><use href="#next"/></svg>
+      </button>
+      <textarea id="songs" hidden aria-label="Songs, one per line" placeholder="One song per line, e.g.&#10;Zinda - Siddharth Mahadevan&#10;Blinding Lights - The Weeknd"></textarea>
+      <input hidden id="file" type="file" accept=".txt,.csv,.json">
+      <p class="hint"><svg><use href="#infoIcon"/></svg><span id="note">Preview the tracks or add your own list.</span></p>
+    </section>
+    <section>
+      <h2><b>2</b>Your mood<button id="surprise" type="button"><svg><use href="#shuffle"/></svg>Surprise me</button></h2>
+      <textarea id="mood" maxlength="1000" required aria-label="Your mood" placeholder="Try “Energetic and uplifting, no rap” or “Sukoon wale Hindi gaane”"></textarea>
+      <div class="chips">
+        <button type="button" data-q="Energetic and uplifting"><svg><use href="#bolt"/></svg>Energy boost</button>
+        <button type="button" data-q="Calm and dreamy"><svg><use href="#moon"/></svg>Slow down</button>
+        <button type="button" data-q="Happy and romantic"><svg><use href="#heart"/></svg>In love</button>
+      </div>
+      <button id="mix" disabled><svg><use href="#wave"/></svg>Find my mix<svg><use href="#arrow"/></svg></button>
+    </section>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="results" hidden>
+    <div class="top"><h2 tabindex="-1" id="heading">Your mix</h2><button id="save"><svg><use href="#down"/></svg>Export CSV</button></div>
+    <p id="summary"></p>
+    <details id="missing"><summary></summary><ul></ul></details>
+    <ol></ol>
+    <button id="edit"><svg><use href="#shuffle"/></svg>Change mood</button>
+  </section>
 </main>
-<footer><span id="mode">Browser demo</span><a href="https://github.com/aarush-srivastava7812/moodify-web/issues">Send feedback ↗</a></footer>
-<dialog><button id="close" aria-label="Close">×</button><h2 id="dialogTitle"></h2><div id="info"></div></dialog>
+<footer><span><svg><use href="#lock"/></svg><span id="mode">Browser demo</span></span><a href="https://github.com/aarush-srivastava7812/moodify-web/issues">Send feedback ↗</a></footer>
+<dialog aria-labelledby="dialogTitle"><div class="top"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="info"></div></dialog>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="infoIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1.3 1-1.8 1.4-1.8 2.4m0 3v.3"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path stroke-width="2.5" d="M2 10v4m5-9v14m5-17v20m5-16v12m5-9v6"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm1 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 11h6m-6 5h4"/><rect x="8" y="2" width="8" height="5" rx="1"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 17v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8L20 9h-7z"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-1 4 9 1 12 7c3-6 13-3 9 5Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 4 3l5 7q1 2 3 2h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+</defs></svg>
 <script type="module" src="app.js"></script>
 </body></html>

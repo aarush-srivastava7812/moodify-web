@@ -2,6 +2,8 @@
 
 [Experiment 01 · Browser baseline and title lookup](2026-12-13.md)
 
+[Experiment 02 · Responsive workspace and complex requests](2026-12-13-workspace.md)
+
 ## System boundary
 
 The static edition reads files with the browser File API. It normalizes case, punctuation and Unicode, builds a title index, checks optional artist credits and drops ambiguous matches. Ranking operates on the intersection of the imported list and the sample catalog. The browser keeps no saved account or upload history. Clicking a search link sends that title and artist to Spotify.
