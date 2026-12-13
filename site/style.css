@@ -90,9 +90,6 @@ ol li:before{counter-increment:tracks;content:counter(tracks,decimal-leading-zer
 .track span{font-size:14px;color:var(--sub)}
 .tags{color:var(--blue);font-size:13px;max-width:33%;text-align:right}
 .art{flex:none;width:43px;aspect-ratio:1;border-radius:5px;background:center/cover url(summit.jpg)}
-.art[data-art="1"]{background-image:url(sleeve.svg)}
-.art[data-art="2"]{background:repeating-radial-gradient(circle at 80% 75%,#ffd365 0 6px,#2d5f53 7px 12px)}
-.art[data-art="3"]{background:repeating-linear-gradient(45deg,#bdb2df 0 6px,#343055 7px 11px)}
 summary{cursor:pointer;color:var(--rust);padding:8px 0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(hover:hover){
@@ -121,3 +118,51 @@ summary{cursor:pointer;color:var(--rust);padding:8px 0}
 }
 @media(max-width:390px){.chips svg{display:none}#surprise{font-size:12px}#save{font-size:12px}nav{gap:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}button:active,.turntable:hover .disc{transform:none}}
+/* Only the catalog list scrolls. The search field and count keep their space. */
+dialog:has(.catalog){overflow:hidden;display:flex;flex-direction:column;max-height:85dvh;height:710px}
+dialog:not([open]){display:none!important}
+dialog:has(.catalog) .top{position:static;flex:none}
+#info:has(.catalog){display:flex;flex-direction:column;min-height:0}
+#info:has(.catalog) input,#info:has(.catalog) p{flex:none}
+.catalog{margin:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.catalog:focus-visible{outline-offset:-2px}
+.art{object-fit:cover;height:43px;box-shadow:0 1px 3px #0002}
+#results{padding:14px 26px 26px}
+.stage{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;height:clamp(265px,27vw,325px);margin:0 -12px 20px;color:#fff9e9;background:radial-gradient(ellipse at 38% 120%,#9d462e,transparent 52%),radial-gradient(ellipse at 78% -25%,#34476b,transparent 62%),#151519;display:grid;place-items:center}
+.rings,.rings:after,.rings:before{position:absolute;border:1px solid #fff3;border-radius:50%;pointer-events:none}
+.rings{width:83%;height:79%;transform:rotate(-6deg)}
+.rings:before,.rings:after{content:"";inset:9% -5%;transform:rotate(14deg)}
+.rings:after{inset:-15% 11%;transform:rotate(-4deg);border-color:#fffbeb20}
+#orbit{position:absolute;inset:0;pointer-events:none}
+#orbit button{position:absolute;width:min(11%,104px);aspect-ratio:1;min-height:0;transform:translate(-50%,-50%) rotate(var(--tilt));pointer-events:auto;border-radius:8px;box-shadow:0 8px 20px #0006}
+#orbit img{width:100%;height:100%;object-fit:cover;border-radius:inherit;outline:1px solid #fff4;outline-offset:-1px}
+#orbit button:is(:hover,:focus-visible){z-index:2;transform:translate(-50%,-50%) scale(1.14);outline:2px solid #fff}
+.mixTitle{text-align:center;z-index:1;pointer-events:none}
+#heading{display:block;font-size:clamp(32px,6.4vw,80px);margin:0;letter-spacing:-.07em;outline:none}
+#heading em{color:#ff936c}
+#total{font:600 13px monospace;text-transform:uppercase;letter-spacing:.17em}
+.meter{display:flex;gap:4px;justify-content:center;align-items:center;height:30px}
+.meter span{width:4px;border-radius:4px;height:12px;background:#ff936c}
+.meter span:nth-child(even){height:21px;animation-delay:-.25s}
+.meter span:nth-child(4){height:30px;animation-delay:-.1s}
+@media(prefers-reduced-motion:no-preference){
+  .meter span{animation:pulse .52s ease-in-out 7 alternate}
+  dialog[open]{animation:unfold .23s ease-out}
+  .catalog li:hover .art,ol li:hover .art{transform:rotate(-5deg) scale(1.1)}
+  .art{transition:transform .2s}
+  #mix:disabled svg:first-child{animation:pulse .36s ease-in-out infinite alternate}
+}
+@keyframes pulse{to{transform:scaleY(.3)}}
+@keyframes unfold{from{opacity:0;transform:translateY(9px) scale(.975)}}
+@media(max-width:700px){
+ #results{padding:10px 16px 20px}
+ .stage{height:234px;margin:0 -6px 14px}
+ #orbit button{width:14%}
+ #heading{font-size:clamp(26px,8vw,46px)}
+ #total{font-size:10px}
+ .meter{height:20px;transform:scale(.7)}
+}
+@media(max-height:460px){
+ dialog:has(.catalog) .top{padding:3px 0}
+ #info:has(.catalog) p{margin:2px 0}
+}

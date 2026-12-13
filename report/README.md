@@ -4,6 +4,14 @@
 
 [Experiment 02 · Responsive workspace and complex requests](2026-12-13-workspace.md)
 
+## Experiment 03 · Mix reveal
+
+![Frame sequence captured from the working browser demo](reveal.gif)
+
+Up to eight matching songs enter along curved paths. The longest animation lasts 1,226 ms including stagger. Links are immediately available. Selecting a photo jumps to the corresponding track. The 65 illustrative [photographs](../site/credits.md) total about 2.1 MB. They have no effect on ranking.
+
+Chrome checks at 1280 and 375 pixels covered catalog scrolling, multiple and single matches, selecting the sixth card, and reduced motion. The first run left a previous animation active after a quick change of mood. Reset now cancels running animations. To repeat the checks, install playwright-core in a development checkout with Chrome available and run node tests/motion.cjs. Pass the hosted site URL as the first argument to test production. The GIF samples browser animations every 50 ms and pauses on the last frame.
+
 ## System boundary
 
 The static edition reads files with the browser File API. It normalizes case, punctuation and Unicode, builds a title index, checks optional artist credits and drops ambiguous matches. Ranking operates on the intersection of the imported list and the sample catalog. The browser keeps no saved account or upload history. Clicking a search link sends that title and artist to Spotify.

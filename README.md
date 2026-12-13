@@ -6,6 +6,10 @@ Find tracks in your own list by mood. Start with the sample and try **energetic,
 
 ![Moodify desktop demo](report/desktop.png)
 
+![Animated mix reveal in Chrome](report/reveal.gif)
+
+Select a photo in the mix to jump to its song. [Photo credits](site/credits.md)
+
 ## What's available
 
 - Paste titles or Title - Artist pairs, one per line. Upload TXT, CSV with title and artist columns, or a JSON array of titles or objects. Maximum 500 entries and 500 KB per file.

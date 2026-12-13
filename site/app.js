@@ -16,6 +16,8 @@ function msg(t){
 const chips=[...document.querySelectorAll('[data-q]')]
 function reset(){
   revision++
+  stopReveal()
+  $('#orbit').replaceChildren()
   $('#results').hidden=true
   $('#mix').disabled=!catalog.length
   msg('')
@@ -79,9 +81,11 @@ $('#help').onclick=()=>show('How it works',[
   el('p',remote?'Only matched titles and your mood go to this server.':'Your list and mood stay in this browser.')
 ])
 function track(s,link=false){
-  const row=el('li',''), art=el('span',''), copy=el('div','')
+  const row=el('li',''), art=el('img',''), copy=el('div','')
   art.className='art'
-  art.dataset.art=catalog.findIndex(item=>item.title===s.title)%4
+  art.alt=''
+  art.loading='lazy'
+  art.src=s.cover
   copy.className='track'
   const title=el(link?'a':'strong',s.title+(link?' ↗':''))
   if(link){
@@ -101,6 +105,9 @@ function track(s,link=false){
 }
 $('#view').onclick=()=>{
   const search=el('input',''), list=el('ul',''), count=el('p','')
+  list.className='catalog'
+  list.tabIndex=0
+  list.setAttribute('aria-label','Songs')
   search.type='search'
   search.onkeydown=e=>{
     if(e.key==='Escape'){
@@ -112,13 +119,14 @@ $('#view').onclick=()=>{
   search.setAttribute('aria-label',search.placeholder)
   count.setAttribute('role','status')
   search.oninput=()=>{
+    list.scrollTop=0
     const rows=catalog.filter(s=>[s.title,s.artist,...s.tags].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
     count.textContent=rows.length?rows.length+' of '+catalog.length+' tracks':'Nothing found. Try another title or tag.'
     list.replaceChildren(...rows.map(s=>track(s)))
   }
   search.oninput()
   show('Across the dial',[search,count,list])
-  search.focus()
+  search.focus({preventScroll:true})
 }
 $('#close').onclick=()=>$('dialog').close()
 $('#save').onclick=()=>{
@@ -127,6 +135,56 @@ $('#save').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([csv(output)],{type:'text/csv'}))
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+function stopReveal(){
+  for(const animation of $('#results').getAnimations({subtree:true}))animation.cancel()
+}
+reduce.addEventListener('change',()=>{if(reduce.matches)stopReveal()})
+function revealMix(){
+  const stage=$('.stage'), orbit=$('#orbit'), rows=[...$('ol').children]
+  const count=Math.min(8,output.length)
+  stage.hidden=!count
+  $('#total').textContent=output.length+(output.length===1?' track':' tracks')
+  const heading=count?$('#heading'):$('#edit')
+  heading.focus({preventScroll:true})
+  $('#results').scrollIntoView({block:'start'})
+  if(!count)return
+  // Only animate matching songs. Final positions use percentages so rotation
+  // and resizing never leave covers stranded at old pixel coordinates.
+  for(const [i,song] of output.slice(0,count).entries()){
+    const card=el('button',''), photo=el('img','')
+    const side=i%2?-1:1, slot=Math.floor(i/2)
+    const dx=[.26,.37,.41,.29][slot]*side
+    const dy=[-.27,-.12,.20,.30][slot]*side
+    const tilt=side*[-13,8,-7,16][slot]
+    card.style.cssText='left:'+(50+100*dx)+'%;top:'+(50+100*dy)+'%;--tilt:'+tilt+'deg'
+    photo.src=song.cover
+    photo.alt=''
+    card.append(photo)
+    card.title=song.title
+    card.setAttribute('aria-label','Jump to '+song.title)
+    card.onclick=()=>{
+      const row=rows[i]
+      row.querySelector('a').focus({preventScroll:true})
+      row.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'center'})
+      if(!reduce.matches)row.animate([{background:'#ffdfac'},{background:'transparent'}],{duration:1200})
+    }
+    orbit.append(card)
+    if(reduce.matches)continue
+    const frames=[]
+    for(let k=0;k<=36;k++){
+      const p=k/36, a=(p-1)*2.45
+      const x=(dx*Math.cos(a)-dy*Math.sin(a))*(.16+.84*p)
+      const y=(dy*Math.cos(a)+dx*Math.sin(a))*(.16+.84*p)
+      const angle=tilt+(p-1)*95
+      frames.push({transform:'translate(-50%,-50%) translate('+((x-dx)*orbit.clientWidth)+'px,'+((y-dy)*orbit.clientHeight)+'px) rotate('+angle+'deg) scale('+(.2+.8*p)+')',opacity:Math.min(1,p*4)})
+    }
+    card.animate(frames,{duration:960,delay:i*38,fill:'backwards',easing:'cubic-bezier(.22,.72,.22,1)'})
+  }
+  if(reduce.matches)return
+  $('.mixTitle').animate([{opacity:0,transform:'translateY(12px) scale(.8)'},{opacity:1,transform:'none'}],{duration:540,delay:200,easing:'ease-out',fill:'backwards'})
+  rows.slice(0,9).forEach((row,i)=>row.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:340,delay:140+42*i,fill:'backwards',easing:'ease-out'}))
 }
 $('#mixer').onsubmit=async e=>{
   e.preventDefault()
@@ -155,8 +213,7 @@ $('#mixer').onsubmit=async e=>{
     $('summary').textContent=missing.length+' unmatched entries'
     $('#missing ul').replaceChildren(...missing.map(t=>el('li',t)))
     $('#results').hidden=false
-    $('#heading').focus({preventScroll:true})
-    $('#results').scrollIntoView({block:'start'})
+    revealMix()
   }catch(err){
     if(id===revision){
       msg(err.message)

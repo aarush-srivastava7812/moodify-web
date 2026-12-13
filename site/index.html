@@ -57,11 +57,19 @@
   </form>
   <p id="status" role="status"></p>
   <section id="results" hidden>
-    <div class="top"><h2 tabindex="-1" id="heading">Your mix</h2><button id="save"><svg><use href="#down"/></svg>Export CSV</button></div>
+    <div class="stage">
+      <div class="rings" aria-hidden="true"></div>
+      <div class="mixTitle">
+        <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <h2 tabindex="-1" id="heading">Your <em>mix.</em></h2>
+        <span id="total"></span>
+      </div>
+      <div id="orbit" role="group" aria-label="Jump to a track"></div>
+    </div>
+    <div class="top"><button id="edit"><svg><use href="#shuffle"/></svg>Change mood</button><button id="save"><svg><use href="#down"/></svg>Export CSV</button></div>
     <p id="summary"></p>
     <details id="missing"><summary></summary><ul></ul></details>
     <ol></ol>
-    <button id="edit"><svg><use href="#shuffle"/></svg>Change mood</button>
   </section>
 </main>
 <footer><span><svg><use href="#lock"/></svg><span id="mode">Browser demo</span></span><a href="https://github.com/aarush-srivastava7812/moodify-web/issues">Send feedback ↗</a></footer>
