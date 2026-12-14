@@ -1,6 +1,14 @@
 # Moodify technical report
 
-## Experiment 05 · Mixer and public demo dashboard
+## Experiment 06 · Private ranker over local HTTP
+
+Run node tests/api.mjs with the companion server on port 8765. The harness uses the same 65 editorial titles for every request, discards one warm-up round and records five client round trips including JSON decoding. [Raw samples](../site/replay.json) include the first three recommendations for each successful query. These timings exclude rendering and external providers. No NVIDIA or Spotify calls were made.
+
+All ten [original prompts](../tests/complex.json) required clarification. No complex prompt produced a playlist. Five simpler controls returned matches. Neither response status nor latency measures musical relevance.
+
+| Request | Outcome | Tracks | Median ms |
+| --- | --- | ---: | ---: |
+| Adrenaline and driving | Clarify | 0 | 3.15 |\n| Emotional contradiction | Clarify | 0 | 2.94 |\n| Hinglish | Clarify | 0 | 3.18 |\n| Multiple strict exclusions | Clarify | 0 | 2.39 |\n| Cinematic excitement | Clarify | 0 | 2.8 |\n| Conflicting musical preferences | Clarify | 0 | 2.79 |\n| Complex Hinglish with context | Clarify | 0 | 3.09 |\n| Nostalgia without sadness | Clarify | 0 | 3.16 |\n| Playlist progression | Clarify | 0 | 2.96 |\n| Ultimate stress test | Clarify | 0 | 3 |\n| Energetic and uplifting | Ranked | 30 | 4.13 |\n| Calm, no rap | Ranked | 19 | 4.62 |\n| Sukoon wale Hindi gaane | Ranked | 12 | 3.42 |\n| Happy, no artist "Coldplay" | Ranked | 12 | 4.19 |\n| Calm, no title "Yellow" | Ranked | 19 | 3.66 |\n\n## Experiment 05 · Mixer and public demo dashboard
 
 The mixer combines photo presets, source selection and an editable request. Motion follows the system preference and stops offscreen. This revision removes the pause control and roadmap from Experiment 04.
 

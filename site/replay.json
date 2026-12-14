@@ -1,0 +1,237 @@
+{
+  "api": "Local HTTP",
+  "report": [
+    {
+      "name": "Adrenaline and driving",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        3.179,
+        3.057,
+        2.848,
+        3.383,
+        3.155
+      ],
+      "median": 3.15
+    },
+    {
+      "name": "Emotional contradiction",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        2.939,
+        2.891,
+        2.458,
+        6.151,
+        3.201
+      ],
+      "median": 2.94
+    },
+    {
+      "name": "Hinglish",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        3.177,
+        2.705,
+        2.459,
+        3.484,
+        3.554
+      ],
+      "median": 3.18
+    },
+    {
+      "name": "Multiple strict exclusions",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        2.388,
+        2.418,
+        2.13,
+        2.347,
+        3.06
+      ],
+      "median": 2.39
+    },
+    {
+      "name": "Cinematic excitement",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        2.815,
+        2.764,
+        3.58,
+        2.705,
+        2.804
+      ],
+      "median": 2.8
+    },
+    {
+      "name": "Conflicting musical preferences",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        2.785,
+        3.304,
+        2.57,
+        3.073,
+        2.57
+      ],
+      "median": 2.79
+    },
+    {
+      "name": "Complex Hinglish with context",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        3.244,
+        2.533,
+        2.585,
+        3.087,
+        4.06
+      ],
+      "median": 3.09
+    },
+    {
+      "name": "Nostalgia without sadness",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        3.12,
+        3.343,
+        2.548,
+        3.156,
+        3.465
+      ],
+      "median": 3.16
+    },
+    {
+      "name": "Playlist progression",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        3.59,
+        2.822,
+        2.408,
+        3.369,
+        2.956
+      ],
+      "median": 2.96
+    },
+    {
+      "name": "Ultimate stress test",
+      "status": "Clarify",
+      "count": 0,
+      "top": [],
+      "samples": [
+        3.006,
+        2.659,
+        2.999,
+        2.826,
+        3.187
+      ],
+      "median": 3
+    }
+  ],
+  "controls": [
+    {
+      "name": "Energetic and uplifting",
+      "status": "Ranked",
+      "count": 30,
+      "top": [
+        "Apna Time Aayega",
+        "Bhaag Milkha Bhaag",
+        "Chak De India"
+      ],
+      "samples": [
+        3.913,
+        6.44,
+        4.189,
+        3.588,
+        4.134
+      ],
+      "median": 4.13
+    },
+    {
+      "name": "Calm, no rap",
+      "status": "Ranked",
+      "count": 19,
+      "top": [
+        "Chahun Main Ya Naa",
+        "Clair de Lune",
+        "Haule Haule"
+      ],
+      "samples": [
+        6.569,
+        4.731,
+        3.48,
+        4.616,
+        4.024
+      ],
+      "median": 4.62
+    },
+    {
+      "name": "Sukoon wale Hindi gaane",
+      "status": "Ranked",
+      "count": 12,
+      "top": [
+        "Chahun Main Ya Naa",
+        "Haule Haule",
+        "Iktara"
+      ],
+      "samples": [
+        4.402,
+        3.881,
+        3.293,
+        3.295,
+        3.416
+      ],
+      "median": 3.42
+    },
+    {
+      "name": "Happy, no artist \"Coldplay\"",
+      "status": "Ranked",
+      "count": 12,
+      "top": [
+        "Dilliwaali Girlfriend",
+        "Fireflies",
+        "Haule Haule"
+      ],
+      "samples": [
+        4.193,
+        3.995,
+        4.657,
+        3.596,
+        4.753
+      ],
+      "median": 4.19
+    },
+    {
+      "name": "Calm, no title \"Yellow\"",
+      "status": "Ranked",
+      "count": 19,
+      "top": [
+        "Chahun Main Ya Naa",
+        "Clair de Lune",
+        "Haule Haule"
+      ],
+      "samples": [
+        3.673,
+        3.352,
+        4.914,
+        3.582,
+        3.66
+      ],
+      "median": 3.66
+    }
+  ]
+}

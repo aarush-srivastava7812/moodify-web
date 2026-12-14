@@ -321,3 +321,40 @@ dialog:has(.catalog) .top{position:static;flex:none}
 .segments span{flex:1;border-radius:3px;height:7px;background:#494646}
 .segments .passed{background:#87d6b0}
 @media(max-width:360px){.labnav button{padding:0;font-size:11px}#queries button{padding:0 6px;font-size:11px}}
+
+.shelves,.tools,.stages{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.shelves button,.tools button,.stages button,.idea{border-radius:26px;font-size:14px;min-height:44px;padding:0 16px;transition:background .2s,transform .2s}
+.shelves button{color:#514d44}
+.shelves button:hover,.tools button:hover{background:#eae5da;transform:translateY(-2px)}
+.shelves button[aria-pressed=true],.tools button[aria-pressed=true]{background:#191816;color:white}
+.tools button{border:1px solid #d8d2c5}
+#spotify{margin-left:auto;color:#146039}
+#engine{font-size:13px;color:#645e55;margin-bottom:12px}
+.idea{width:100%;border-bottom:1px solid #ded9ce;border-radius:0;padding:15px 8px;text-align:left}
+.idea:hover{background:#f5eee3}
+.stages button{color:white;border:1px solid #494541}
+.stages button[aria-pressed=true]{color:#1c1310;background:#ff996f}
+.research,.replay{grid-column:1/-1}
+.replay h3{margin-top:14px;font-size:24px}
+#runs{display:grid;gap:7px;margin-top:20px}
+#runs>div{display:grid;grid-template-columns:1fr 76px 84px;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums;padding:11px 12px;border-radius:7px;background:linear-gradient(90deg,#573225 var(--ms),#2c2928 var(--ms))}
+#runs span:last-child{text-align:right}
+#runs span:nth-child(2){color:#ffcf9d}
+#mix:disabled{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ #mix:disabled svg{animation:pulseMix .65s infinite alternate}
+ @keyframes pulseMix{to{transform:scaleY(.4)}}
+}
+@media(max-width:700px){
+ .shelves,.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ .tools{grid-template-columns:1fr 1fr}
+ .shelves button,.tools button,.stages button{padding:0 6px;font-size:13px}
+ #spotify{margin:0}
+ #runs>div{grid-template-columns:1fr auto;font-size:13px}
+ #runs span:first-child{grid-column:1/-1}
+}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.controls h3{width:100%;margin-bottom:6px}
+.controls button{color:#ffd4b6;font-size:13px;text-align:left;border:1px solid #635047;min-height:44px;border-radius:14px;padding:8px 12px}
+.controls button:hover{background:#48322a}

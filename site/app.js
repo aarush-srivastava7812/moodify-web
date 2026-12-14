@@ -1,7 +1,8 @@
 import {parseList,match,baseline,csv} from './demo.mjs'
 const $=s=>document.querySelector(s)
 const el=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;return node}
-const remote=document.body.dataset.engine==='service'
+const api=document.body.dataset.engine==='service'?'./api/rank':document.body.dataset.rankUrl||''
+const remote=Boolean(api)
 let catalog=[], source='sample', output=[], revision=0
 function msg(t){
   $('#status').textContent=t
@@ -21,7 +22,7 @@ function reset(){
   $('#results').hidden=true
   $('#mix').disabled=!catalog.length
   msg('')
-  for(const button of chips)button.setAttribute('aria-pressed',button.dataset.q===$('#mood').value)
+  for(const button of chips)button.setAttribute('aria-pressed',$('#mood').value.includes(button.dataset.q))
 }
 function select(id){
   source=id
@@ -55,7 +56,61 @@ function setMood(value){
   reset()
   $('#mood').focus()
 }
-for(const button of chips)button.onclick=()=>setMood(button.dataset.q)
+const decks=[
+ ['Highlights',...chips.map(b=>[b.innerText,b.dataset.q,b.querySelector('img').getAttribute('src')])],
+ ['Motion',['Night drive','Adrenaline and groovy',51],['Dance floor','Party and fast',0],['Full throttle','Fast and energetic',46],['Big screen','Cinematic and uplifting',35]],
+ ['Focus',['Deep work','Focused and calm',24],['Piano room','Piano and instrumental',8],['No words','Only instrumental',38],['Daydream','Dreamy and slow',1]],
+ ['Feelings',['Bittersweet','Melancholic and romantic',17],['Old friends','Nostalgic and happy',15],['Rainy day','Sad and slow',55],['Fresh start','Uplifting and happy',36]],
+ ['Sound',['Indie hour','Indie and dreamy',4],['Rock out','Rock and energetic',39],['Club lights','Electronic and edm',51],['Pop hits','Pop and happy',52]],
+ ['Desi',['Sukoon','Sukoon wale Hindi gaane',24],['Josh','Joshile Hindi gaane',0],['Filmy','Bollywood and romantic',17],['Yaadein','Nostalgic Hindi gaane',58]]
+]
+function animateIn(elements){
+ if(!reduce.matches)Array.from(elements).forEach((node,i)=>node.animate([{opacity:0,transform:'translateY(18px) scale(.96)'},{opacity:1,transform:'none'}],{duration:440,delay:i*55,easing:'cubic-bezier(.18,.78,.21,1)',fill:'backwards'}))
+}
+for(const [label,...cards] of decks){
+ const tab=el('button',label)
+ tab.type='button'
+ tab.setAttribute('aria-pressed',label==='Highlights')
+ $('.shelves').append(tab)
+ tab.onclick=()=>{
+   for(const t of $('.shelves').children)t.setAttribute('aria-pressed',t===tab)
+   cards.forEach(([name,q,img],i)=>{
+     const b=chips[i]
+     b.dataset.q=q
+     b.querySelector('span').textContent=name
+     b.querySelector('img').src=typeof img==='number'?'art/'+img+'.jpg':img
+     b.setAttribute('aria-pressed',$('#mood').value.includes(q))
+   })
+   animateIn(chips)
+ }
+}
+$('.chrome').onclick=()=>{if(!reduce.matches)setTimeout(()=>animateIn([...chips,$('.composer')]),250)}
+$('#blend').onclick=e=>e.currentTarget.setAttribute('aria-pressed',e.currentTarget.getAttribute('aria-pressed')!=='true')
+for(const button of chips)button.onclick=()=>{
+ const q=button.dataset.q
+ const mood=$('#mood').value.trim()
+ if(!mood||$('#blend').getAttribute('aria-pressed')!=='true')return setMood(q)
+ const [base,...rules]=mood.split(/, (?=no )/i)
+ const parts=base.split(' + ')
+ setMood([parts.includes(q)?parts.filter(p=>p!==q).join(' + '):[...parts,q].join(' + '),...rules].filter(Boolean).join(', '))
+}
+function choices(title,entries,append=false){
+ show(title,entries.map(([name,value])=>{
+  const b=el('button',name+'   ·   '+value)
+  b.className='idea'
+  b.onclick=()=>{
+    $('dialog').close()
+    const prev=$('#mood').value.trim()
+    setMood(append&&prev?prev+', '+value:value)
+  }
+  return b
+ }))
+}
+$('#excludeMenu').onclick=()=>choices('Leave out…',[['Genre','no rap'],['Vocals','no instrumental'],['Artist','no artist "Coldplay"'],['Title','no title "Yellow"'],['Genre','no edm'],['Mood','no sad']],true)
+$('#ideas').onclick=()=>choices('Start with a prompt',[
+ ['Night run','Fast and groovy, no rap'],['Film score','Cinematic and dreamy, only instrumental'],['Hinglish','Sukoon wale Hindi gaane'],['Throwback','Nostalgic and happy, no artist "Coldplay"'],['Late night','Calm and dreamy, no title "Yellow"'],['Two rules','Energetic and pop, no rap, no instrumental']])
+$('#spotify').onclick=()=>show('Listen on Spotify',[el('p','Make a mix, then select a song title to search Spotify by song and artist. You can also save the whole list as CSV.'),el('p','Account sync, playlist links and queue controls are unavailable here. Paste titles and artists or upload an exported track list instead.')])
+
 $('#surprise').onclick=()=>{
   const options=['Fast and happy','Dreamy and romantic','Energetic, no rap','Calm and nostalgic','Sukoon wale Hindi gaane','Uplifting and happy','Sad and slow'].filter(q=>q!==$('#mood').value)
   setMood(options[Math.floor(Math.random()*options.length)])
@@ -195,22 +250,26 @@ $('#mixer').onsubmit=async e=>{
   try{
     const rows=source==='sample'?catalog:parseList($('#songs').value)
     const {songs,missing}=match(rows,catalog)
-    const query=$('#mood').value.trim()
+    const query=$('#mood').value.trim().replaceAll(' + ',' and ')
     if(!query)throw Error('Describe your mood first.')
+    let explanation=''
+    const started=performance.now()
     if(remote){
-      const res=await fetch('./api/rank',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({titles:songs.map(s=>s.title),query}),signal:AbortSignal.timeout(10000)})
+      msg('Ranking '+songs.length+' tracks with the private engine…')
+      const res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({titles:songs.map(s=>s.title),query}),signal:AbortSignal.timeout(60000)})
       const body=await res.json()
       if(!res.ok)throw Error(typeof body.detail==='string'?body.detail:'Check the mood and try again.')
       if(id!==revision)return
       output=body.results
+      explanation=(body.approximate?' Approximate match using '+body.preferences.join(', ')+'.':'')+' '+Math.round(performance.now()-started)+' ms round trip.'
     }else output=baseline(songs,query,catalog)
     msg('')
-    $('#summary').textContent=songs.length+' unique songs identified from '+rows.length+' entries. '+output.length+' match your request.'+(!output.length?' Try a broader mood or check your filters.':'')
+    $('#summary').textContent=songs.length+' unique songs identified from '+rows.length+' entries. '+output.length+' match your request.'+(!output.length?' Try a broader mood or check your filters.':'')+explanation
     $('#save').hidden=!output.length
     $('ol').replaceChildren(...output.map(s=>track(s,true)))
     $('#missing').hidden=!missing.length
-    $('summary').textContent=missing.length+' unmatched entries'
+    $('#missing summary').textContent=missing.length+' unmatched entries'
     $('#missing ul').replaceChildren(...missing.map(t=>el('li',t)))
     $('#results').hidden=false
     revealMix()
@@ -226,6 +285,7 @@ try{
   catalog=await (await fetch('./catalog.json')).json()
   $('#count').textContent=catalog.length+' tracks · Hindi & English'
   $('#view').disabled=false
+  $('#engine').textContent=remote?'Private engine · Matched titles and your prompt go to the server':'Browser matcher · 65 supported songs · Runs on this device'
   $('#mode').textContent=remote?'Private service · Sample catalog':'Your list stays in this browser'
   reset()
 }catch{msg('Could not load the catalog. Refresh to retry.')}
@@ -296,7 +356,9 @@ for(const button of sections)button.onclick=()=>{
   for(const item of sections){
     const selected=button===item
     item.setAttribute('aria-pressed',selected)
-    document.getElementById(item.getAttribute('aria-controls')).hidden=!selected
+    const section=document.getElementById(item.getAttribute('aria-controls'))
+    section.hidden=!selected
+    if(selected)animateIn(section.children)
   }
 }
 function lab(){
@@ -308,6 +370,7 @@ function lab(){
     cover.alt=''
     cover.src=songs[0].cover
     $('#flow').replaceChildren(el('span',catalog.length+' tracks'),el('span','→'),el('span',songs.length+' matches'),el('span','→'),cover,el('span','1. '+songs[0].title))
+    animateIn($('#flow').children)
   }
   queries[0].click()
   const count=tag=>catalog.filter(s=>s.tags.includes(tag)).length
@@ -362,3 +425,43 @@ function lab(){
   }
 }
 if(catalog.length){studio();lab()}
+
+for(const [label,copy] of [
+ ['01   Identify','The research importer resolves playlist IDs and checks cached track features before looking up missing IDs through ReccoBeats.'],
+ ['02   Listen','Audio experiments estimate tempo, loudness, vocals and mood from available audio. The web sample uses editorial tags.'],
+ ['03   Interpret','English and Hinglish rules turn requests into preferences and restrictions. NVIDIA parsing is experimental and off in this demo.'],
+ ['04   Filter','The private ranker checks required and excluded tags before scoring. Missing evidence can disqualify a song. Release years need dated records.'],
+ ['05   Rank','The private engine weights preferences and sorts eligible tracks. The browser matcher counts matching tags instead.']
+]){
+ const step=el('button',label)
+ $('.stages').append(step)
+ step.onclick=()=>{
+  for(const b of $('.stages').children)b.setAttribute('aria-pressed',b===step)
+  $('#researchText').textContent=copy
+  animateIn([$('#researchText')])
+ }
+}
+$('.stages button').click()
+try{
+ const {api,report,controls}=await (await fetch('./replay.json')).json()
+ const ranked=report.filter(r=>r.status==='Ranked').length
+ const clarify=report.filter(r=>r.status==='Clarify').length
+ $('#verdict').textContent=api+' · '+ranked+' ranked · '+clarify+' need clarification. Median of five warm requests per prompt. A clarification time measures rejection, not ranking.'
+ const examples=el('div','')
+ examples.className='controls'
+ examples.append(el('h3','Successful sample requests'))
+ for(const r of controls){
+  const b=el('button',r.name+'  ·  '+r.count+' matches  ·  '+r.median.toFixed(2)+' ms')
+  b.type='button'
+  b.onclick=()=>{select('sample');setMood(r.name)}
+  examples.append(b)
+ }
+ $('.replay').append(examples)
+ const peak=Math.max(...report.map(r=>r.median))
+ for(const [i,r] of report.entries()){
+   const row=el('div','')
+   row.style.setProperty('--ms',100*r.median/peak+'%')
+   row.append(el('span',String(i+1).padStart(2,'0')+'   '+r.name),el('span',r.status),el('span',r.median.toFixed(2)+' ms'))
+   $('#runs').append(row)
+ }
+}catch{$('#verdict').textContent='Benchmark data unavailable.'}
