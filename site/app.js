@@ -391,8 +391,8 @@ function lab(){
   }
   queries[0].click()
   const count=tag=>catalog.filter(s=>s.tags.includes(tag)).length
-  $('#size').textContent=catalog.length+' tracks'
-  $('#tags').textContent=new Set(catalog.flatMap(s=>s.tags)).size
+  $('#size').textContent='97,267'
+
   for(const i of [0,28,36,17,24,8]){
     const art=el('img','')
     art.alt=''
@@ -448,7 +448,7 @@ for(const [label,copy] of [
  ['02   Listen','Audio experiments estimate tempo, loudness, vocals and mood from available audio. The sample uses editorial tags. Catalog mood estimates combine tempo, energy, acousticness and other audio features.'],
  ['03   Interpret','English and Hinglish rules turn requests into preferences and restrictions. When available, optional NVIDIA parsing sends your mood text to NVIDIA.'],
  ['04   Filter','The private ranker checks required and excluded tags before scoring. Missing evidence can disqualify a song. Release years need dated records.'],
- ['05   Rank','The private engine weights preferences and sorts eligible tracks. The browser matcher counts matching tags instead.']
+ ['05   Rank','Catalog mode combines 13 audio profiles, genre labels and tempo to rank eligible tracks. The browser matcher counts matching tags instead.']
 ]){
  const step=el('button',label)
  $('.stages').append(step)
@@ -460,23 +460,21 @@ for(const [label,copy] of [
 }
 $('.stages button').click()
 try{
- const {production,controls}=await (await fetch('./replay.json?v=live8')).json()
- const {before,after,repeat}=production
+ const {libraryRun}=await (await fetch('./replay.json?v=library10')).json()
+ const {after,repeat,rules,checks}=libraryRun
  const seconds=ms=>(ms/1000).toFixed(2)+' s'
  function median(rows){
    const sorted=rows.map(r=>r.ms).sort((a,b)=>a-b)
-   return seconds((sorted[4]+sorted[5])/2)
+   const i=Math.floor(sorted.length/2)
+   return seconds(sorted.length%2?sorted[i]:(sorted[i-1]+sorted[i])/2)
  }
  const ranked=after.filter(r=>r.count>0).length
- $('#verdict').textContent='Live website · NVIDIA selected · '+ranked+' of 10 returned songs. Median response time fell from '+median(before)+' to '+median(after)+'. Repeated requests took '+median(repeat)+' at the median. Times include clarifications and errors.'
+ $('#verdict').textContent='Catalog · '+ranked+' of 10 returned songs with NVIDIA selected. Median '+median(after)+' including clarifications. Rules only '+median(rules)+'. Repeat '+median(repeat)+'. Nonempty mixes took '+median(after.filter(r=>r.count))+' at the median. Unsupported filters can stop a request before inference.'
  const examples=el('div','')
  examples.className='controls'
- examples.append(el('h3','Simple prompts · Local API reference'))
- for(const r of controls){
-  const b=el('button',r.name+'  ·  '+r.count+' matches  ·  '+r.median.toFixed(2)+' ms')
-  b.type='button'
-  b.onclick=()=>{select('sample');setMood(r.name)}
-  examples.append(b)
+ examples.append(el('h3','Live API · Median of five requests without NVIDIA'))
+ for(const r of checks){
+   examples.append(el('p',(r.identified===500?'500 distinct playlist entries':'Hindi catalog search')+' · '+r.count+' picks · '+r.median+' ms'))
  }
  $('.replay').append(examples)
  const peak=Math.max(...after.map(r=>r.ms))
@@ -485,7 +483,7 @@ try{
    row.style.setProperty('--ms',100*r.ms/peak+'%')
    const status=r.count?r.count+' songs':r.status===422?'Clarify':r.status===200?'Empty':'Error'
    row.append(el('span',String(i+1).padStart(2,'0')+'   '+r.name),el('span',status),el('span',seconds(r.ms)))
-   row.append(el('small','Before '+seconds(before[i].ms)+' · Repeat '+seconds(repeat[i].ms)))
+   row.append(el('small','Rules '+seconds(rules[i].ms)+' · Repeat '+seconds(repeat[i].ms)))
    row.append(el('small',r.top.join(' · ')||r.detail||'No eligible tracks'))
    if(r.notes?.length)row.append(el('small',r.notes.join(' ')))
    $('#runs').append(row)

@@ -13,11 +13,11 @@ Select a photo in the mix to jump to its song. [Photo credits](site/credits.md)
 ## What's available
 
 - Paste titles or Title - Artist pairs, one per line. Upload TXT, CSV with title and artist columns, or a JSON array of titles or objects. Maximum 500 entries and 500 KB per file.
-- Compare against 65 hand-tagged recordings. Inspect unmatched entries. Duplicate matches count once.
+- Search 97,267 recordings with 537 Hindi labels or preview a separate 65-song editorial sample. Inspect unmatched entries. Duplicate matches count once.
 - Try **calm, no title "Yellow"** or **calm, no artist "Coldplay"**. Put mood words first and restrictions last. The help dialog lists supported tags.
-- Open Spotify search links and export the mix as CSV. The hosted mixer sends matched song titles and the mood to Render. Selecting NVIDIA sends mood text to NVIDIA for interpretation. The local static build uses only the browser.
+- Open Spotify search links and export the mix as CSV. The hosted mixer sends song titles and artists and the mood to Render. Selecting NVIDIA sends mood text to NVIDIA for interpretation. The local static build uses only the browser.
 
-The public edition includes the browser client, a small reference matcher, an editorial fixture and a reproducible benchmark. The recommendation service code stays private. The optional NVIDIA mode combines inferred preferences with catalog restrictions. Recent results and limitations are in the [live benchmark](report/README.md). The demo does not analyze audio, read Spotify playlists or infer the mood of unknown songs.
+The public edition includes the browser client, a small reference matcher, an editorial fixture and a reproducible benchmark. The recommendation service code stays private. The optional NVIDIA mode combines inferred preferences with catalog restrictions. Recent results and limitations are in the [live benchmark](report/README.md). The private catalog estimates mood from stored audio features. It cannot read Spotify playlists directly or analyze unknown songs.
 
 ## Run locally
 

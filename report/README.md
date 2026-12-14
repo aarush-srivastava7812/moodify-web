@@ -1,5 +1,30 @@
 # Moodify technical report
 
+## Experiment 09 · Private catalog on Render Free
+
+6 of ten returned tracks. Median click-to-result across all outcomes was 1944.5 ms with NVIDIA selected, 173.5 ms on repeat and 224.5 ms with rules alone. The median for the 6 nonempty first requests was 3347.5 ms. The first catalog implementation took 6439 ms across all prompts. The old 65-track sample returned five mixes. Catalog size, filtering and ranking all changed, so these are descriptive comparisons.
+
+| Prompt | Rules ms | NVIDIA selected ms | Repeat ms | Tracks | First three or reason |
+| --- | ---: | ---: | ---: | --- | --- |
+| Adrenaline and driving | 727 | 771 | 558 | Clarify | The index has no verified screaming, repetition or aggression labels. |
+| Emotional contradiction | 174 | 5025 | 167 | 13 | Phir Se Ud Chala, Dilliwaali Girlfriend, Levitating |
+| Hinglish | 275 | 2366 | 233 | 4 | Phir Se Ud Chala, Chak De India, Zinda |
+| Multiple strict exclusions | 981 | 3156 | 971 | 20 | Everybody Talks, Beggin', Out of My League |
+| Cinematic excitement | 127 | 147 | 159 | Clarify | The index has no verified screaming, repetition or aggression labels. |
+| Conflicting musical preferences | 281 | 4454 | 180 | 20 | You're in My Head, Suspirium, Better Days |
+| Complex Hinglish with context | 135 | 133 | 125 | Clarify | A gym stereotype is not a verifiable exclusion. Name a genre or artist to omit. |
+| Nostalgia without sadness | 142 | 1523 | 130 | 9 | Fireflies, The Nights, Senorita |
+| Playlist progression | 1098 | 3539 | 1179 | 20 | Herinneringen, Gymnopédie No. 1, Blanket of White |
+| Ultimate stress test | 161 | 127 | 136 | Clarify | Aggressive rap is not reliably distinguished from other rap. Try excluding all rap. |
+
+Chrome ran the ten original prompts sequentially in Catalog mode on the live website. Each column is one pass with the service awake. Unsupported filters can trigger clarification before a model call. Repeats can reuse cached parses. Timing ends when the submit button is enabled. The sample is too small for general latency claims. Counts do not measure relevance. [Raw runs](../site/replay.json) include the initial catalog revision.
+
+The private SQLite index is 23.9 MB with 97,267 distinct track IDs. Duplicate releases may remain. Of these, 537 have Hindi language metadata and 33,670 have album dates. Sources include the [Spotify Tracks dataset](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset), [1.2M Songs](https://www.kaggle.com/datasets/rodolfofigueroa/spotify-12m-songs) and a local popular_tracks metadata file joined by ID. The original publisher of the metadata file was not confirmed.
+
+Thirteen heuristic mood scores combine energy, valence, tempo, acousticness, speechiness, instrumentalness and danceability. Exact editorial matches can raise corresponding scores. Genre labels come from source metadata where available. Instrumental filtering uses a 0.85 threshold. The breakup filter uses a small reviewed subset. Unknown release dates cannot satisfy a hard range. No new waveform model was trained.
+
+Five direct API requests per control used no NVIDIA inference. All 500 distinct playlist entries resolved with no outside recommendations. Median 121 ms for 20 picks. Hindi-only search returned 20 Hindi-labeled tracks at a median of 196 ms.
+
 ## Experiment 08 · Production mixer with NVIDIA
 
 Median response time across all ten prompts went from 10.63 s to 3.05 s. The repeat median was 0.20 s. 5 requests returned songs. These are response times across a mix of outcomes. They do not measure musical relevance.
