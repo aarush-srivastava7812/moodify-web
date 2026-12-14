@@ -360,3 +360,11 @@ dialog:has(.catalog) .top{position:static;flex:none}
 .controls button:hover{background:#48322a}
 
 #runs small{grid-column:1/-1;color:#ffd4ba} #aiOption{font-size:14px} #ai{width:18px;height:18px;vertical-align:middle}
+
+.tabs.expanded{width:min(490px,100%)}
+.tabs.expanded:before{width:calc((100% - 8px) / 4)}
+.tabs.expanded:has(button:nth-child(4)[aria-pressed=true]):before{transform:translateX(300%)}
+.tabs:not(.expanded):has(#sample[aria-pressed=true]):before{transform:none}
+.tabs:not(.expanded):has(#paste[aria-pressed=true]):before{transform:translateX(100%)}
+.tabs:not(.expanded):has(#upload[aria-pressed=true]):before{transform:translateX(200%)}
+@media(max-width:900px){.tabs.expanded svg{display:none}.tabs.expanded button{padding:0 3px;font-size:12px}}

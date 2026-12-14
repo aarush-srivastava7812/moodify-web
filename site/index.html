@@ -8,7 +8,7 @@
 <title>Moodify — Find your groove</title>
 <link rel="icon" href="sleeve.svg">
 <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=live8">
+<link rel="stylesheet" href="style.css?v=library9">
 </head>
 <body>
 <header>
@@ -18,7 +18,7 @@
 <main>
   <section class="hero">
     <div class="copy">
-      <small><svg><use href="#wave"/></svg> 65 tracks · Hindi &amp; English</small>
+      <small><svg><use href="#wave"/></svg> <span id="headlineCount">65-song sample</span></small>
       <h1>Find your <em>groove.</em></h1>
       <p>Pick a mood and filter songs from our catalog or your own list. Export the matches as a CSV or find them on Spotify.</p>
       <div class="actions"><a class="chrome" href="#mixer">Try the mixer <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
@@ -43,6 +43,7 @@
       <div id="engine"></div><label id="aiOption" hidden><input type="checkbox" id="ai"> Use NVIDIA for complex moods · Sends your prompt to NVIDIA</label>
       <div class="source">
         <div class="tabs" role="group" aria-label="Song source">
+          <button type="button" hidden id="library" aria-pressed="false">Catalog</button>
           <button type="button" id="sample" aria-pressed="true"><svg><use href="#stack"/></svg>Sample</button>
           <button type="button" id="paste" aria-pressed="false"><svg><use href="#clip"/></svg>Paste</button>
           <button type="button" id="upload" aria-pressed="false"><svg><use href="#up"/></svg>Upload</button>
@@ -132,5 +133,5 @@
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 4 3l5 7q1 2 3 2h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 </defs></svg>
-<script type="module" src="app.js?v=live8"></script>
+<script type="module" src="app.js?v=library9"></script>
 </body></html>

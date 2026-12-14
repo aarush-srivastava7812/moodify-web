@@ -24,15 +24,18 @@ function reset(){
   msg('')
   for(const button of chips)button.setAttribute('aria-pressed',$('#mood').value.includes(button.dataset.q))
 }
+let librarySize=0
 function select(id){
+  const custom=id==='paste'||id==='upload'
   source=id
   for(const button of document.querySelectorAll('.tabs button'))button.setAttribute('aria-pressed',button.id===id)
   $('#view').hidden=id!=='sample'
-  $('#songs').hidden=id==='sample'
-  $('#note').textContent=id==='sample'?'':'Up to 500 entries. Only titles in the sample catalog can match.'
+  $('#songs').hidden=!custom
+  $('#note').textContent=id==='library'?librarySize.toLocaleString('en-US')+' tracks · Up to 20 picks':custom?'Up to 500 entries. Include artists to resolve duplicate titles.':''
   reset()
-  if(id!=='sample')$('#songs').focus()
+  if(custom)$('#songs').focus()
 }
+$('#library').onclick=()=>select('library')
 $('#sample').onclick=()=>select('sample')
 $('#paste').onclick=()=>select('paste')
 $('#upload').onclick=()=>$('#file').click()
@@ -127,13 +130,13 @@ function show(title,items){
 }
 $('#help').onclick=()=>show('How it works',[
   el('h3','1. Choose a list'),
-  el('p','Open Across the dial to explore the '+catalog.length+' supported tracks. Paste one Title - Artist per line or upload TXT, CSV (title,artist) or a JSON array of titles or objects. Up to 500 rows and 500 KB.'),
+  el('p','Open Across the dial to explore the '+catalog.length+' sample tracks. Paste one Title - Artist per line or upload TXT, CSV (title,artist) or a JSON array of titles or objects. Up to 500 rows and 500 KB.'),
   el('h3','2. Pick a mood'),
-  el('p','Try “happy and romantic” or “sukoon wale Hindi gaane”. This demo matches simple tags. Put exclusions last, like energetic, no rap or calm, no artist "Coldplay". Exclude a song with no title "Yellow".'),
+  el('p','Try “happy and romantic” or “sukoon wale Hindi gaane”. This demo matches simple tags. Catalog mode estimates moods from numeric audio features and returns up to 20 songs. Put exclusions last, like energetic, no rap or calm, no artist "Coldplay". Exclude a song with no title "Yellow".'),
   el('p','Tags: '+[...new Set(catalog.flatMap(s=>s.tags))].sort().join(', ')),
   el('h3','3. Take your mix'),
   el('p','Select a title to search Spotify or export a CSV. Unknown tracks and songs with unverified restrictions stay out of your mix.'),
-  el('p',remote?'Matched titles and your mood go to Render. With NVIDIA selected, mood text also goes to NVIDIA.':'Your list and mood stay in this browser.')
+  el('p',remote?'Titles, artists and your mood go to Render. With NVIDIA selected, mood text also goes to NVIDIA.':'Your list and mood stay in this browser.')
 ])
 function track(s,link=false){
   const row=el('li',''), art=el('img',''), copy=el('div','')
@@ -144,12 +147,12 @@ function track(s,link=false){
   copy.className='track'
   const title=el(link?'a':'strong',s.title+(link?' ↗':''))
   if(link){
-    title.href='https://open.spotify.com/search/'+encodeURIComponent(s.title+' '+s.artist)
+    title.href=s.track_id?'https://open.spotify.com/track/'+s.track_id:'https://open.spotify.com/search/'+encodeURIComponent(s.title+' '+s.artist)
     title.target='_blank'
     title.rel='noopener noreferrer'
-    title.setAttribute('aria-label','Search Spotify for '+s.title+' by '+s.artist+' in a new tab')
+    title.setAttribute('aria-label',(s.track_id?'Open Spotify for ':'Search Spotify for ')+s.title+' by '+s.artist+' in a new tab')
   }
-  copy.append(title,el('span',s.artist))
+  copy.append(title,el('span',s.artist+(s.bpm?' · '+s.bpm+' BPM':'')))
   row.append(art,copy)
   if(link){
     const tags=el('span',s.tags.filter(t=>!['sung','english','hindi'].includes(t)).slice(0,3).join(' · '))
@@ -248,24 +251,27 @@ $('#mixer').onsubmit=async e=>{
   $('#mix').disabled=true
   msg('Checking your list…')
   try{
-    const rows=source==='sample'?catalog:parseList($('#songs').value)
-    const {songs,missing}=match(rows,catalog)
+    const useLibrary=librarySize>0&&source!=='sample'
+    const rows=source==='sample'?catalog:source==='library'?[]:parseList($('#songs').value)
+    let {songs,missing}=match(rows,catalog)
+    let identified=songs.length
     const query=$('#mood').value.trim().replaceAll(' + ',' and ')
     if(!query)throw Error('Describe your mood first.')
     let explanation=''
     const started=performance.now()
     if(remote){
-      msg($('#ai').checked?'Interpreting your mood with NVIDIA…':'Ranking '+songs.length+' tracks with the private engine…')
+      msg($('#ai').checked?'Interpreting your mood with NVIDIA…':'Ranking '+(source==='library'?librarySize:rows.length)+' tracks with the private engine…')
       const res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({titles:songs.map(s=>s.title),query,nvidia:$('#ai').checked}),signal:AbortSignal.timeout(100000)})
+        body:JSON.stringify({library:useLibrary,entries:useLibrary&&source!=='library'?rows:null,titles:useLibrary?[]:songs.map(s=>s.title),query,nvidia:$('#ai').checked}),signal:AbortSignal.timeout(100000)})
       const body=await res.json().catch(()=>{throw Error('The service is waking up. Try again shortly.')})
       if(!res.ok)throw Error(typeof body.detail==='string'?body.detail:'Check the mood and try again.')
       if(id!==revision)return
+      if(useLibrary){missing=body.missing;identified=body.identified}
       output=body.results
       explanation=(body.approximate?' Approximate match using '+body.preferences.join(', ')+'.':'')+' '+Math.round(performance.now()-started)+' ms round trip. '+(body.notes||[]).join(' ')
     }else output=baseline(songs,query,catalog)
     msg('')
-    $('#summary').textContent=songs.length+' unique songs identified from '+rows.length+' entries. '+output.length+' match your request.'+(!output.length?' Try a broader mood or check your filters.':'')+explanation
+    $('#summary').textContent=(source==='library'?'Catalog of '+identified.toLocaleString('en-US')+' recordings. ':identified+' unique songs identified from '+rows.length+' entries. ')+output.length+' match your request.'+(!output.length?' Try a broader mood or check your filters.':'')+explanation
     $('#save').hidden=!output.length
     $('ol').replaceChildren(...output.map(s=>track(s,true)))
     $('#missing').hidden=!missing.length
@@ -285,8 +291,16 @@ try{
   catalog=await (await fetch('./catalog.json')).json()
   $('#count').textContent=catalog.length+' tracks · Hindi & English'
   $('#view').disabled=false
-  $('#engine').textContent=remote?'Private engine · Matched titles and your prompt go to the server':'Browser matcher · 65 supported songs · Runs on this device'
-  if(remote)fetch(api.replace('/api/rank','/health')).then(res=>res.json()).then(data=>{
+  $('#engine').textContent=remote?'Private engine · Song entries and your prompt go to Render':'Browser matcher · 65 supported songs · Runs on this device'
+  if(remote)fetch(api.replace('/api/rank','/health'),{cache:'no-store'}).then(res=>res.json()).then(data=>{
+    if(data.library){
+      librarySize=data.library.total
+      $('#library').hidden=false
+      $('.tabs').classList.add('expanded')
+      $('#headlineCount').textContent=librarySize.toLocaleString('en-US')+' tracks · '+data.library.hindi+' Hindi'
+      $('#mode').textContent='Private engine · Estimated moods'
+      if(source==='sample'&&!$('#mood').value&&!$('dialog').open&&revision===1)select('library')
+    }
     $('#aiOption').hidden=!data.nvidia
   }).catch(()=>{})
   $('#mode').textContent=remote?'Private service · Sample catalog':'Your list stays in this browser'
@@ -431,7 +445,7 @@ if(catalog.length){studio();lab()}
 
 for(const [label,copy] of [
  ['01   Identify','The research importer resolves playlist IDs and checks cached track features before looking up missing IDs through ReccoBeats.'],
- ['02   Listen','Audio experiments estimate tempo, loudness, vocals and mood from available audio. The web sample uses editorial tags.'],
+ ['02   Listen','Audio experiments estimate tempo, loudness, vocals and mood from available audio. The sample uses editorial tags. Catalog mood estimates combine tempo, energy, acousticness and other audio features.'],
  ['03   Interpret','English and Hinglish rules turn requests into preferences and restrictions. When available, optional NVIDIA parsing sends your mood text to NVIDIA.'],
  ['04   Filter','The private ranker checks required and excluded tags before scoring. Missing evidence can disqualify a song. Release years need dated records.'],
  ['05   Rank','The private engine weights preferences and sorts eligible tracks. The browser matcher counts matching tags instead.']
