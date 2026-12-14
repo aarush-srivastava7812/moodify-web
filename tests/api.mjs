@@ -24,4 +24,4 @@ for(const r of report){
   r.median=+r.samples.slice().sort((a,b)=>a-b)[2].toFixed(2)
   console.log(r.name,r.status,r.count,r.median,r.top)
 }
-writeFileSync(new URL('../site/replay.json',import.meta.url),JSON.stringify({api:api.startsWith('http://127.')?'Local HTTP':'Hosted HTTP',report:report.slice(0,10),controls:report.slice(10)},null,2)+'\n')
+writeFileSync(new URL('../site/replay.json',import.meta.url),JSON.stringify({...read('../site/replay.json'),api:api.startsWith('http://127.')?'Local HTTP':'Hosted HTTP',report:report.slice(0,10),controls:report.slice(10)},null,2)+'\n')

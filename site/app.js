@@ -133,7 +133,7 @@ $('#help').onclick=()=>show('How it works',[
   el('p','Tags: '+[...new Set(catalog.flatMap(s=>s.tags))].sort().join(', ')),
   el('h3','3. Take your mix'),
   el('p','Select a title to search Spotify or export a CSV. Unknown tracks and songs with unverified restrictions stay out of your mix.'),
-  el('p',remote?'Only matched titles and your mood go to this server.':'Your list and mood stay in this browser.')
+  el('p',remote?'Matched titles and your mood go to Render. With NVIDIA selected, mood text also goes to NVIDIA.':'Your list and mood stay in this browser.')
 ])
 function track(s,link=false){
   const row=el('li',''), art=el('img',''), copy=el('div','')
@@ -255,14 +255,14 @@ $('#mixer').onsubmit=async e=>{
     let explanation=''
     const started=performance.now()
     if(remote){
-      msg('Ranking '+songs.length+' tracks with the private engine…')
+      msg($('#ai').checked?'Interpreting your mood with NVIDIA…':'Ranking '+songs.length+' tracks with the private engine…')
       const res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({titles:songs.map(s=>s.title),query,nvidia:$('#ai').checked}),signal:AbortSignal.timeout(100000)})
       const body=await res.json().catch(()=>{throw Error('The service is waking up. Try again shortly.')})
       if(!res.ok)throw Error(typeof body.detail==='string'?body.detail:'Check the mood and try again.')
       if(id!==revision)return
       output=body.results
-      explanation=(body.approximate?' Approximate match using '+body.preferences.join(', ')+'.':'')+' '+Math.round(performance.now()-started)+' ms round trip.'
+      explanation=(body.approximate?' Approximate match using '+body.preferences.join(', ')+'.':'')+' '+Math.round(performance.now()-started)+' ms round trip. '+(body.notes||[]).join(' ')
     }else output=baseline(songs,query,catalog)
     msg('')
     $('#summary').textContent=songs.length+' unique songs identified from '+rows.length+' entries. '+output.length+' match your request.'+(!output.length?' Try a broader mood or check your filters.':'')+explanation
@@ -446,17 +446,18 @@ for(const [label,copy] of [
 }
 $('.stages button').click()
 try{
- const {api,report,controls,nvidia}=await (await fetch('./replay.json')).json()
- if(nvidia){
-   const note=el('p','NVIDIA · Inkling 2 Mini · Local API with live inference. One request per case. '+nvidia.filter(x=>x.status===422).length+' clarifications and '+nvidia.filter(x=>x.status===502).length+' provider errors. No playlists returned.')
-   $('#runs').before(note)
+ const {production,controls}=await (await fetch('./replay.json?v=live8')).json()
+ const {before,after,repeat}=production
+ const seconds=ms=>(ms/1000).toFixed(2)+' s'
+ function median(rows){
+   const sorted=rows.map(r=>r.ms).sort((a,b)=>a-b)
+   return seconds((sorted[4]+sorted[5])/2)
  }
- const ranked=report.filter(r=>r.status==='Ranked').length
- const clarify=report.filter(r=>r.status==='Clarify').length
- $('#verdict').textContent=api+' · '+ranked+' ranked · '+clarify+' need clarification. Median of five warm requests per prompt. A clarification time measures rejection, not ranking.'
+ const ranked=after.filter(r=>r.count>0).length
+ $('#verdict').textContent='Live website · NVIDIA selected · '+ranked+' of 10 returned songs. Median response time fell from '+median(before)+' to '+median(after)+'. Repeated requests took '+median(repeat)+' at the median. Times include clarifications and errors.'
  const examples=el('div','')
  examples.className='controls'
- examples.append(el('h3','Successful sample requests'))
+ examples.append(el('h3','Simple prompts · Local API reference'))
  for(const r of controls){
   const b=el('button',r.name+'  ·  '+r.count+' matches  ·  '+r.median.toFixed(2)+' ms')
   b.type='button'
@@ -464,12 +465,15 @@ try{
   examples.append(b)
  }
  $('.replay').append(examples)
- const peak=Math.max(...report.map(r=>r.median))
- for(const [i,r] of report.entries()){
+ const peak=Math.max(...after.map(r=>r.ms))
+ for(const [i,r] of after.entries()){
    const row=el('div','')
-   row.style.setProperty('--ms',100*r.median/peak+'%')
-   row.append(el('span',String(i+1).padStart(2,'0')+'   '+r.name),el('span',r.status),el('span',r.median.toFixed(2)+' ms'))
-   if(nvidia)row.append(el('small','NVIDIA · '+(nvidia[i].ms/1000).toFixed(2)+' s · '+(nvidia[i].status===422?'Clarify':'Provider error')))
+   row.style.setProperty('--ms',100*r.ms/peak+'%')
+   const status=r.count?r.count+' songs':r.status===422?'Clarify':r.status===200?'Empty':'Error'
+   row.append(el('span',String(i+1).padStart(2,'0')+'   '+r.name),el('span',status),el('span',seconds(r.ms)))
+   row.append(el('small','Before '+seconds(before[i].ms)+' · Repeat '+seconds(repeat[i].ms)))
+   row.append(el('small',r.top.join(' · ')||r.detail||'No eligible tracks'))
+   if(r.notes?.length)row.append(el('small',r.notes.join(' ')))
    $('#runs').append(row)
  }
 }catch{$('#verdict').textContent='Benchmark data unavailable.'}

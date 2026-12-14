@@ -8,7 +8,7 @@
 <title>Moodify — Find your groove</title>
 <link rel="icon" href="sleeve.svg">
 <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=render7">
+<link rel="stylesheet" href="style.css?v=live8">
 </head>
 <body>
 <header>
@@ -103,7 +103,7 @@
       <div id="evaluation" class="grid" hidden>
         <article class="replay"><small>Private engine · 65 tracks</small><h3>English &amp; Hinglish stress test</h3><p id="verdict"></p><div id="runs"></div></article>
         <article class="wide"><h3>Browser latency <span>ms</span></h3><div id="times"></div><p>100 local runs per case. The 500 rows repeat 65 songs. Includes parsing and ranking, excludes rendering and network time.</p></article>
-        <article><h3>Browser prompts</h3><strong id="complex"></strong><p>All ten English and Hinglish prompts needed clarification.</p><a href="https://github.com/aarush-srivastava7812/moodify-web/blob/main/tests/complex.json">See prompts ↗</a></article>
+        <article><h3>Offline baseline</h3><strong id="complex"></strong><p>The browser-only matcher needed clarification on all ten prompts without NVIDIA.</p><a href="https://github.com/aarush-srivastava7812/moodify-web/blob/main/tests/complex.json">See prompts ↗</a></article>
         <article><h3>Exclusion checks</h3><strong id="rules"></strong><p>Artist, title, rap and instrumental filters on the sample catalog.</p></article>
         <article><h3>Precision at 10</h3><strong id="precision"></strong><p>Share of the first ten songs listeners rate as relevant.</p></article>
         <article><h3>Ranking quality</h3><strong id="ndcg"></strong><p>NDCG@10 measures how high listeners’ preferred tracks rank.</p></article>
@@ -132,5 +132,5 @@
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 4 3l5 7q1 2 3 2h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 </defs></svg>
-<script type="module" src="app.js?v=render7"></script>
+<script type="module" src="app.js?v=live8"></script>
 </body></html>

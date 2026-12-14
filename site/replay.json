@@ -305,5 +305,337 @@
       "count": 0,
       "detail": "NVIDIA did not return a usable interpretation."
     }
-  ]
+  ],
+  "production": {
+    "before": [
+      {
+        "name": "Adrenaline and driving",
+        "ms": 17436,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+      },
+      {
+        "name": "Emotional contradiction",
+        "ms": 6452,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+      },
+      {
+        "name": "Hinglish",
+        "ms": 8080,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+      },
+      {
+        "name": "Multiple strict exclusions",
+        "ms": 10424,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "This collection has no verified release dates. Remove the year filter to continue."
+      },
+      {
+        "name": "Cinematic excitement",
+        "ms": 10827,
+        "status": 502,
+        "count": 0,
+        "top": [],
+        "detail": "NVIDIA did not return a usable interpretation."
+      },
+      {
+        "name": "Conflicting musical preferences",
+        "ms": 4989,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+      },
+      {
+        "name": "Complex Hinglish with context",
+        "ms": 25410,
+        "status": 502,
+        "count": 0,
+        "top": [],
+        "detail": "NVIDIA did not return a usable interpretation."
+      },
+      {
+        "name": "Nostalgia without sadness",
+        "ms": 6089,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "This collection has no verified release dates. Remove the year filter to continue."
+      },
+      {
+        "name": "Playlist progression",
+        "ms": 11697,
+        "status": 502,
+        "count": 0,
+        "top": [],
+        "detail": "NVIDIA did not return a usable interpretation."
+      },
+      {
+        "name": "Ultimate stress test",
+        "ms": 25601,
+        "status": 502,
+        "count": 0,
+        "top": [],
+        "detail": "NVIDIA did not return a usable interpretation."
+      }
+    ],
+    "after": [
+      {
+        "name": "Adrenaline and driving",
+        "ms": 3209,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "This collection cannot verify every vocal, lyrical or intensity restriction. Keep your filters or edit the request."
+      },
+      {
+        "name": "Emotional contradiction",
+        "ms": 3269,
+        "status": 200,
+        "count": 17,
+        "top": [
+          "Fireflies",
+          "Phir Se Ud Chala",
+          "Senorita"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Limited to songs editorially tagged as unrelated to breakups.",
+          "Approximate rise in energy using mood tags."
+        ]
+      },
+      {
+        "name": "Hinglish",
+        "ms": 5227,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "Chak De India",
+          "Zinda"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Recorded loudness at or below -7 dB. Unmeasured tracks omitted.",
+          "Limited to songs editorially tagged as unrelated to breakups.",
+          "Approximate rise in energy using mood tags."
+        ]
+      },
+      {
+        "name": "Multiple strict exclusions",
+        "ms": 8825,
+        "status": 200,
+        "count": 3,
+        "top": [
+          "Zinda",
+          "Levitating",
+          "Unstoppable"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Year filter uses matched album dates. Undated tracks omitted."
+        ]
+      },
+      {
+        "name": "Cinematic excitement",
+        "ms": 2506,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "This collection cannot verify every vocal, lyrical or intensity restriction. Keep your filters or edit the request."
+      },
+      {
+        "name": "Conflicting musical preferences",
+        "ms": 1831,
+        "status": 200,
+        "count": 0,
+        "top": [],
+        "provider": "nvidia",
+        "notes": [
+          "Instrumentals only to avoid distracting vocals. Fast tempo is a preference."
+        ]
+      },
+      {
+        "name": "Complex Hinglish with context",
+        "ms": 2652,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "Please specify each exclusion separately so it can be verified."
+      },
+      {
+        "name": "Nostalgia without sadness",
+        "ms": 1807,
+        "status": 200,
+        "count": 12,
+        "top": [
+          "Fireflies",
+          "The Nights",
+          "Phir Se Ud Chala"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Limited to songs editorially tagged as unrelated to breakups.",
+          "At least 100 BPM. Unmeasured tracks omitted."
+        ]
+      },
+      {
+        "name": "Playlist progression",
+        "ms": 3808,
+        "status": 200,
+        "count": 11,
+        "top": [
+          "Sunflower",
+          "Ocean Eyes",
+          "Clair de Lune"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Ordered by mood stages using editorial tags. Transitions are approximate."
+        ]
+      },
+      {
+        "name": "Ultimate stress test",
+        "ms": 2898,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "Use a date range such as between 2010 and 2020."
+      }
+    ],
+    "repeat": [
+      {
+        "name": "Adrenaline and driving",
+        "ms": 994,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "This collection cannot verify every vocal, lyrical or intensity restriction. Keep your filters or edit the request."
+      },
+      {
+        "name": "Emotional contradiction",
+        "ms": 245,
+        "status": 200,
+        "count": 17,
+        "top": [
+          "Fireflies",
+          "Phir Se Ud Chala",
+          "Senorita"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Limited to songs editorially tagged as unrelated to breakups.",
+          "Approximate rise in energy using mood tags."
+        ]
+      },
+      {
+        "name": "Hinglish",
+        "ms": 205,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "Chak De India",
+          "Zinda"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Recorded loudness at or below -7 dB. Unmeasured tracks omitted.",
+          "Limited to songs editorially tagged as unrelated to breakups.",
+          "Approximate rise in energy using mood tags."
+        ]
+      },
+      {
+        "name": "Multiple strict exclusions",
+        "ms": 142,
+        "status": 200,
+        "count": 3,
+        "top": [
+          "Zinda",
+          "Levitating",
+          "Unstoppable"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Year filter uses matched album dates. Undated tracks omitted."
+        ]
+      },
+      {
+        "name": "Cinematic excitement",
+        "ms": 186,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "This collection cannot verify every vocal, lyrical or intensity restriction. Keep your filters or edit the request."
+      },
+      {
+        "name": "Conflicting musical preferences",
+        "ms": 197,
+        "status": 200,
+        "count": 0,
+        "top": [],
+        "provider": "nvidia",
+        "notes": [
+          "Instrumentals only to avoid distracting vocals. Fast tempo is a preference."
+        ]
+      },
+      {
+        "name": "Complex Hinglish with context",
+        "ms": 195,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "Please specify each exclusion separately so it can be verified."
+      },
+      {
+        "name": "Nostalgia without sadness",
+        "ms": 204,
+        "status": 200,
+        "count": 12,
+        "top": [
+          "Fireflies",
+          "The Nights",
+          "Phir Se Ud Chala"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Limited to songs editorially tagged as unrelated to breakups.",
+          "At least 100 BPM. Unmeasured tracks omitted."
+        ]
+      },
+      {
+        "name": "Playlist progression",
+        "ms": 187,
+        "status": 200,
+        "count": 11,
+        "top": [
+          "Sunflower",
+          "Ocean Eyes",
+          "Clair de Lune"
+        ],
+        "provider": "nvidia",
+        "notes": [
+          "Ordered by mood stages using editorial tags. Transitions are approximate."
+        ]
+      },
+      {
+        "name": "Ultimate stress test",
+        "ms": 182,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "detail": "Use a date range such as between 2010 and 2020."
+      }
+    ]
+  }
 }

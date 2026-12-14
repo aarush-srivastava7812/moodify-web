@@ -1,5 +1,28 @@
 # Moodify technical report
 
+## Experiment 08 · Production mixer with NVIDIA
+
+Median response time across all ten prompts went from 10.63 s to 3.05 s. The repeat median was 0.20 s. 5 requests returned songs. These are response times across a mix of outcomes. They do not measure musical relevance.
+
+Chrome submitted the ten original English and Hinglish prompts sequentially through GitHub Pages with NVIDIA checked. The baseline used the default model configuration after restoring NVIDIA access. The first optimized pass followed a fresh deployment. One additional diagnostic call checked the empty focus result before the repeat. The ten statuses, counts and displayed titles matched on replay. Each column is one pass on the 65-song sample. Timings run from click to the re-enabled submit button, including network and rendering setup. The server was already awake. Repeats can reuse in-memory interpretations. Provider errors are not cached.
+
+| Request | Before ms | After ms | Repeat ms | Songs or outcome | First three or explanation |
+| --- | ---: | ---: | ---: | --- | --- |
+| Adrenaline and driving | 17436 | 3209 | 994 | Clarify | This collection cannot verify every vocal, lyrical or intensity restriction. Keep your filters or edit the request. |
+| Emotional contradiction | 6452 | 3269 | 245 | 17 | Fireflies, Phir Se Ud Chala, Senorita |
+| Hinglish | 8080 | 5227 | 205 | 4 | Phir Se Ud Chala, Chak De India, Zinda |
+| Multiple strict exclusions | 10424 | 8825 | 142 | 3 | Zinda, Levitating, Unstoppable |
+| Cinematic excitement | 10827 | 2506 | 186 | Clarify | This collection cannot verify every vocal, lyrical or intensity restriction. Keep your filters or edit the request. |
+| Conflicting musical preferences | 4989 | 1831 | 197 | 0 | No eligible tracks |
+| Complex Hinglish with context | 25410 | 2652 | 195 | Clarify | Please specify each exclusion separately so it can be verified. |
+| Nostalgia without sadness | 6089 | 1807 | 204 | 12 | Fireflies, The Nights, Phir Se Ud Chala |
+| Playlist progression | 11697 | 3808 | 187 | 11 | Sunflower, Ocean Eyes, Clair de Lune |
+| Ultimate stress test | 25601 | 2898 | 182 | Clarify | Use a date range such as between 2010 and 2020. |
+
+The service uses 49 matched loudness and tempo records, 26 selected album dates and a conservative editorial list for breakup exclusions. Dates describe matched albums and can differ from original single dates. A quiet request uses a −7 dB cutoff. Avoiding slow tracks uses 100 BPM as a lower bound. Sequences approximate changes in energy through tags. These are heuristics, not listener judgments.
+
+Run node tests/production.cjs results.json with playwright-core and Chrome installed. Each invocation submits ten public prompts and may use NVIDIA quota. [Raw timings](../site/replay.json)
+
 ## Experiment 07 · Live NVIDIA inference
 
 Local FastAPI TestClient, two concurrent workers, 65 editorial songs, one timed call per original prompt. The private service requested JSON from thinkingmachines/inkling-2-mini via NVIDIA. No cached responses. Eight requests needed clarification, including two with missing date evidence. Two provider responses failed or timed out. None produced a playlist. Unresolved restrictions and sequence requests trigger a conservative rejection in the API even when the model returns valid JSON. These measurements exclude the browser and Render network path.
