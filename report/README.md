@@ -8,7 +8,23 @@ All ten [original prompts](../tests/complex.json) required clarification. No com
 
 | Request | Outcome | Tracks | Median ms |
 | --- | --- | ---: | ---: |
-| Adrenaline and driving | Clarify | 0 | 3.15 |\n| Emotional contradiction | Clarify | 0 | 2.94 |\n| Hinglish | Clarify | 0 | 3.18 |\n| Multiple strict exclusions | Clarify | 0 | 2.39 |\n| Cinematic excitement | Clarify | 0 | 2.8 |\n| Conflicting musical preferences | Clarify | 0 | 2.79 |\n| Complex Hinglish with context | Clarify | 0 | 3.09 |\n| Nostalgia without sadness | Clarify | 0 | 3.16 |\n| Playlist progression | Clarify | 0 | 2.96 |\n| Ultimate stress test | Clarify | 0 | 3 |\n| Energetic and uplifting | Ranked | 30 | 4.13 |\n| Calm, no rap | Ranked | 19 | 4.62 |\n| Sukoon wale Hindi gaane | Ranked | 12 | 3.42 |\n| Happy, no artist "Coldplay" | Ranked | 12 | 4.19 |\n| Calm, no title "Yellow" | Ranked | 19 | 3.66 |\n\n## Experiment 05 · Mixer and public demo dashboard
+| Adrenaline and driving | Clarify | 0 | 3.15 |
+| Emotional contradiction | Clarify | 0 | 2.94 |
+| Hinglish | Clarify | 0 | 3.18 |
+| Multiple strict exclusions | Clarify | 0 | 2.39 |
+| Cinematic excitement | Clarify | 0 | 2.8 |
+| Conflicting musical preferences | Clarify | 0 | 2.79 |
+| Complex Hinglish with context | Clarify | 0 | 3.09 |
+| Nostalgia without sadness | Clarify | 0 | 3.16 |
+| Playlist progression | Clarify | 0 | 2.96 |
+| Ultimate stress test | Clarify | 0 | 3 |
+| Energetic and uplifting | Ranked | 30 | 4.13 |
+| Calm, no rap | Ranked | 19 | 4.62 |
+| Sukoon wale Hindi gaane | Ranked | 12 | 3.42 |
+| Happy, no artist "Coldplay" | Ranked | 12 | 4.19 |
+| Calm, no title "Yellow" | Ranked | 19 | 3.66 |
+
+## Experiment 05 · Mixer and public demo dashboard
 
 The mixer combines photo presets, source selection and an editable request. Motion follows the system preference and stops offscreen. This revision removes the pause control and roadmap from Experiment 04.
 
