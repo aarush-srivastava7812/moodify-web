@@ -1,7 +1,7 @@
 import {parseList,match,baseline,csv} from './demo.mjs'
 const $=s=>document.querySelector(s)
 const el=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;return node}
-const api=document.body.dataset.engine==='service'?'./api/rank':document.body.dataset.rankUrl||''
+const api=document.body.dataset.engine==='service'?'./api/rank':(location.hostname==='aarush-srivastava7812.github.io'?'https://moodify-rank-7812.onrender.com/api/rank':'')
 const remote=Boolean(api)
 let catalog=[], source='sample', output=[], revision=0
 function msg(t){
@@ -257,8 +257,8 @@ $('#mixer').onsubmit=async e=>{
     if(remote){
       msg('Ranking '+songs.length+' tracks with the private engine…')
       const res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({titles:songs.map(s=>s.title),query}),signal:AbortSignal.timeout(60000)})
-      const body=await res.json()
+        body:JSON.stringify({titles:songs.map(s=>s.title),query,nvidia:$('#ai').checked}),signal:AbortSignal.timeout(100000)})
+      const body=await res.json().catch(()=>{throw Error('The service is waking up. Try again shortly.')})
       if(!res.ok)throw Error(typeof body.detail==='string'?body.detail:'Check the mood and try again.')
       if(id!==revision)return
       output=body.results
@@ -275,7 +275,7 @@ $('#mixer').onsubmit=async e=>{
     revealMix()
   }catch(err){
     if(id===revision){
-      msg(err.message)
+      msg(err.name==='TimeoutError'||err.name==='TypeError'?'Could not reach the ranking service. Try again shortly.':err.message)
       $('#status').scrollIntoView({block:'nearest'})
     }
   }
@@ -286,6 +286,9 @@ try{
   $('#count').textContent=catalog.length+' tracks · Hindi & English'
   $('#view').disabled=false
   $('#engine').textContent=remote?'Private engine · Matched titles and your prompt go to the server':'Browser matcher · 65 supported songs · Runs on this device'
+  if(remote)fetch(api.replace('/api/rank','/health')).then(res=>res.json()).then(data=>{
+    $('#aiOption').hidden=!data.nvidia
+  }).catch(()=>{})
   $('#mode').textContent=remote?'Private service · Sample catalog':'Your list stays in this browser'
   reset()
 }catch{msg('Could not load the catalog. Refresh to retry.')}
@@ -429,7 +432,7 @@ if(catalog.length){studio();lab()}
 for(const [label,copy] of [
  ['01   Identify','The research importer resolves playlist IDs and checks cached track features before looking up missing IDs through ReccoBeats.'],
  ['02   Listen','Audio experiments estimate tempo, loudness, vocals and mood from available audio. The web sample uses editorial tags.'],
- ['03   Interpret','English and Hinglish rules turn requests into preferences and restrictions. NVIDIA parsing is experimental and off in this demo.'],
+ ['03   Interpret','English and Hinglish rules turn requests into preferences and restrictions. When available, optional NVIDIA parsing sends your mood text to NVIDIA.'],
  ['04   Filter','The private ranker checks required and excluded tags before scoring. Missing evidence can disqualify a song. Release years need dated records.'],
  ['05   Rank','The private engine weights preferences and sorts eligible tracks. The browser matcher counts matching tags instead.']
 ]){
@@ -443,7 +446,11 @@ for(const [label,copy] of [
 }
 $('.stages button').click()
 try{
- const {api,report,controls}=await (await fetch('./replay.json')).json()
+ const {api,report,controls,nvidia}=await (await fetch('./replay.json')).json()
+ if(nvidia){
+   const note=el('p','NVIDIA · Inkling 2 Mini · Local API with live inference. One request per case. '+nvidia.filter(x=>x.status===422).length+' clarifications and '+nvidia.filter(x=>x.status===502).length+' provider errors. No playlists returned.')
+   $('#runs').before(note)
+ }
  const ranked=report.filter(r=>r.status==='Ranked').length
  const clarify=report.filter(r=>r.status==='Clarify').length
  $('#verdict').textContent=api+' · '+ranked+' ranked · '+clarify+' need clarification. Median of five warm requests per prompt. A clarification time measures rejection, not ranking.'
@@ -462,6 +469,7 @@ try{
    const row=el('div','')
    row.style.setProperty('--ms',100*r.median/peak+'%')
    row.append(el('span',String(i+1).padStart(2,'0')+'   '+r.name),el('span',r.status),el('span',r.median.toFixed(2)+' ms'))
+   if(nvidia)row.append(el('small','NVIDIA · '+(nvidia[i].ms/1000).toFixed(2)+' s · '+(nvidia[i].status===422?'Clarify':'Provider error')))
    $('#runs').append(row)
  }
 }catch{$('#verdict').textContent='Benchmark data unavailable.'}

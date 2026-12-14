@@ -233,5 +233,77 @@
       ],
       "median": 3.66
     }
+  ],
+  "nvidia": [
+    {
+      "name": "Adrenaline and driving",
+      "ms": 24104,
+      "status": 422,
+      "count": 0,
+      "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+    },
+    {
+      "name": "Emotional contradiction",
+      "ms": 7064,
+      "status": 422,
+      "count": 0,
+      "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+    },
+    {
+      "name": "Hinglish",
+      "ms": 8308,
+      "status": 422,
+      "count": 0,
+      "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+    },
+    {
+      "name": "Multiple strict exclusions",
+      "ms": 11872,
+      "status": 422,
+      "count": 0,
+      "detail": "This collection has no verified release dates. Remove the year filter to continue."
+    },
+    {
+      "name": "Cinematic excitement",
+      "ms": 10751,
+      "status": 422,
+      "count": 0,
+      "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+    },
+    {
+      "name": "Conflicting musical preferences",
+      "ms": 6159,
+      "status": 422,
+      "count": 0,
+      "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+    },
+    {
+      "name": "Complex Hinglish with context",
+      "ms": 16593,
+      "status": 502,
+      "count": 0,
+      "detail": "NVIDIA did not return a usable interpretation."
+    },
+    {
+      "name": "Nostalgia without sadness",
+      "ms": 6229,
+      "status": 422,
+      "count": 0,
+      "detail": "This collection has no verified release dates. Remove the year filter to continue."
+    },
+    {
+      "name": "Playlist progression",
+      "ms": 16342,
+      "status": 422,
+      "count": 0,
+      "detail": "Some restrictions or sequencing cannot be verified. Try simpler terms."
+    },
+    {
+      "name": "Ultimate stress test",
+      "ms": 25579,
+      "status": 502,
+      "count": 0,
+      "detail": "NVIDIA did not return a usable interpretation."
+    }
   ]
 }

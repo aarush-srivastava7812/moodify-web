@@ -1,5 +1,22 @@
 # Moodify technical report
 
+## Experiment 07 · Live NVIDIA inference
+
+Local FastAPI TestClient, two concurrent workers, 65 editorial songs, one timed call per original prompt. The private service requested JSON from thinkingmachines/inkling-2-mini via NVIDIA. No cached responses. Eight requests needed clarification, including two with missing date evidence. Two provider responses failed or timed out. None produced a playlist. Unresolved restrictions and sequence requests trigger a conservative rejection in the API even when the model returns valid JSON. These measurements exclude the browser and Render network path.
+
+| Prompt | HTTP | Seconds |
+| --- | ---: | ---: |
+| Adrenaline and driving | 422 | 24.104 |
+| Emotional contradiction | 422 | 7.064 |
+| Hinglish | 422 | 8.308 |
+| Multiple strict exclusions | 422 | 11.872 |
+| Cinematic excitement | 422 | 10.751 |
+| Conflicting musical preferences | 422 | 6.159 |
+| Complex Hinglish with context | 502 | 16.593 |
+| Nostalgia without sadness | 422 | 6.229 |
+| Playlist progression | 422 | 16.342 |
+| Ultimate stress test | 502 | 25.579 |
+
 ## Experiment 06 · Private ranker over local HTTP
 
 Run node tests/api.mjs with the companion server on port 8765. The harness uses the same 65 editorial titles for every request, discards one warm-up round and records five client round trips including JSON decoding. [Raw samples](../site/replay.json) include the first three recommendations for each successful query. These timings exclude rendering and external providers. No NVIDIA or Spotify calls were made.

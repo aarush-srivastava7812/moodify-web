@@ -358,3 +358,5 @@ dialog:has(.catalog) .top{position:static;flex:none}
 .controls h3{width:100%;margin-bottom:6px}
 .controls button{color:#ffd4b6;font-size:13px;text-align:left;border:1px solid #635047;min-height:44px;border-radius:14px;padding:8px 12px}
 .controls button:hover{background:#48322a}
+
+#runs small{grid-column:1/-1;color:#ffd4ba} #aiOption{font-size:14px} #ai{width:18px;height:18px;vertical-align:middle}

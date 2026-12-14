@@ -8,7 +8,7 @@
 <title>Moodify — Find your groove</title>
 <link rel="icon" href="sleeve.svg">
 <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=mix6">
+<link rel="stylesheet" href="style.css?v=render7">
 </head>
 <body>
 <header>
@@ -40,7 +40,7 @@
     </div>
     <div class="tools"><button type="button" id="blend" aria-pressed="false">＋ Blend moods</button><button type="button" id="excludeMenu">Exclude…</button><button type="button" id="ideas">Prompt ideas</button><button type="button" id="spotify">Spotify ↗</button></div>
     <div class="composer">
-      <div id="engine"></div>
+      <div id="engine"></div><label id="aiOption" hidden><input type="checkbox" id="ai"> Use NVIDIA for complex moods · Sends your prompt to NVIDIA</label>
       <div class="source">
         <div class="tabs" role="group" aria-label="Song source">
           <button type="button" id="sample" aria-pressed="true"><svg><use href="#stack"/></svg>Sample</button>
@@ -132,5 +132,5 @@
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 4 3l5 7q1 2 3 2h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 </defs></svg>
-<script type="module" src="app.js?v=mix6"></script>
+<script type="module" src="app.js?v=render7"></script>
 </body></html>
