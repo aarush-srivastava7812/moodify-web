@@ -1,5 +1,66 @@
 # Moodify technical report
 
+## Experiment 12 · Learned audio scores and Hindi catalog expansion
+
+The 17 manually selected profiles were removed. The live service now uses precomputed classifier scores for eligible candidates with a unique normalized Music4All title and artist match. It keeps existing numeric profiles and other catalog annotations. A metadata match can conflate releases. Model scores affect ordering only.
+
+The catalog grew from 97,268 to 100,771 recordings. [Indian multilingual track features](https://www.kaggle.com/datasets/gauthamvijayaraj/spotify-tracks-dataset-updated-every-week) supplied 5,740 Hindi-labeled IDs before filtering and deduplication. The resulting index has 4,274 Hindi labels versus 543 previously, plus 2,257 separate metadata IDs. These are audio descriptors, not waveforms. A language tag may describe a film album containing instrumentals. None of the 11,081 model matches has a Hindi label.
+
+### Live replay
+
+5/10 first pass, 6/10 repeat and 6/10 local rules returned songs. The strict exclusions request hit HTTP 502 after 12.143 seconds and returned 20 songs on repeat. Four requests that previously depended on editorial judgments now require clarification. Screamo does not measure screaming, and mood predictions cannot certify the absence of aggression, depression, gym stereotypes or repetitive sections. The phonk test split has only one positive. Unsupported requests stop before NVIDIA. This is a loss of coverage relative to Experiment 11.
+
+Median click to ready was 2389.5 ms across outcomes, 3278 ms for nonempty first requests, 214.5 ms on repeat and 294.5 ms with rules. Five API requests per control gave 164 ms for 500 known entries and 197 ms for Hindi. These single browser passes include network variation and may overlap. [Raw measurements](../site/replay.json).
+
+| Prompt | Rules ms | NVIDIA selected ms | Repeat ms | First count | Top picks or reason |
+|---|---:|---:|---:|---:|---|
+| Adrenaline and driving | 665 | 702 | 696 | 0 | Screamo scores cannot verify screaming or repeated EDM sections. |
+| Emotional contradiction | 381 | 2837 | 185 | 13 | Phir Se Ud Chala, Dilliwaali Girlfriend, Levitating |
+| Hinglish | 316 | 7592 | 273 | 4 | Phir Se Ud Chala, Chak De India, Zinda |
+| Multiple strict exclusions | 870 | 12143 | 3515 | 0 | NVIDIA did not return a usable interpretation. |
+| Cinematic excitement | 176 | 205 | 122 | 0 | Mood scores cannot verify absence of depressing content or aggression. |
+| Conflicting musical preferences | 273 | 7154 | 244 | 20 | Suspirium, You're in My Head, Better Days |
+| Complex Hinglish with context | 152 | 245 | 136 | 0 | Typical gym music has no reliable label. Specify an artist or genre instead. |
+| Nostalgia without sadness | 145 | 1942 | 131 | 9 | Fireflies, Dilliwaali Girlfriend, The Nights |
+| Playlist progression | 1973 | 3278 | 1881 | 20 | Gymnopédie No. 1, Hourglass, To Let Go |
+| Ultimate stress test | 153 | 435 | 135 | 0 | Mood scores cannot verify absence of depressing content or aggression. |
+
+### Audio classification
+
+We compared logistic models on 50 MusicNN features with models adding 100 i-vector dimensions from [Music4All-Onion](https://zenodo.org/records/15394646). Artist-name hashes separated validation and test groups. We chose inputs per tag using validation average precision (AP) and refit on the 87,942 development tracks. The 20,420 test tracks are the same as Experiment 11. Repeated use makes this a development benchmark. Missing tags count as negative.
+
+| Tag | Held-out positives | Previous AP | Selected AP | Inputs |
+|---|---:|---:|---:|---:|
+| chill | 88 | 0.013126 | 0.020419 | 150 |
+| electronic | 2042 | 0.414192 | 0.440386 | 150 |
+| happy | 31 | 0.004982 | 0.005297 | 150 |
+| instrumental | 452 | 0.220937 | 0.220686 | 150 |
+| phonk | 1 | 0.000377 | 0.000412 | 150 |
+| rap | 768 | 0.556161 | 0.599071 | 150 |
+| rock | 4726 | 0.483143 | 0.523113 | 150 |
+| sad | 85 | 0.022916 | 0.022916 | 50 |
+| screamo | 92 | 0.027859 | 0.025805 | 150 |
+| soundtrack | 348 | 0.161059 | 0.165612 | 150 |
+
+Happy and chill improved from low baselines. Sad was unchanged. Instrumental and screamo slipped. No song-level negative guarantee follows from these measurements.
+
+### Does the model change the mix?
+
+We ran eight local queries with learned scores enabled and disabled. We count changed positions among the top 20. This measures influence, not listener preference. Discovery suppresses sleep-tagged recordings and deduplicates shared artist credits. User-supplied lists retain sleep tracks.
+
+| Query | Picks | Linked | Changed positions | First song |
+|---|---:|---:|---:|---|
+| calm | 20 | 0 | 0 | Clair de Lune, L. 32 |
+| happy | 20 | 8 | 13 | Super Freaky Girl |
+| sad | 20 | 4 | 15 | Clair de Lune, L. 32 |
+| dreamy | 20 | 1 | 6 | Itsy bitsy spider |
+| cinematic | 20 | 7 | 17 | Experience |
+| rock | 20 | 20 | 19 | Sex, Drugs, Etc. |
+| electronic | 20 | 17 | 20 | Glue |
+| instrumental | 20 | 13 | 18 | Cornfield Chase |
+
+18 private tests passed locally. Listener Precision@10 and NDCG@10 remain unknown.
+
 ## Experiment 11 · Editorial restrictions and audio embeddings
 
 The first live NVIDIA pass returned songs for 9/10 requests. Playlist progression failed with HTTP 502 after 12.143 seconds and succeeded on repeat. Both the full repeat and rules-only passes returned 10/10. These counts measure nonempty responses. The ten development prompts have informed the rules, so they cannot measure generalization.

@@ -391,7 +391,7 @@ function lab(){
   }
   queries[0].click()
   const count=tag=>catalog.filter(s=>s.tags.includes(tag)).length
-  $('#size').textContent='97,268'
+  $('#size').textContent='100,771'
 
   for(const i of [0,28,36,17,24,8]){
     const art=el('img','')
@@ -448,7 +448,7 @@ for(const [label,copy] of [
  ['02   Listen','Audio experiments estimate tempo, loudness, vocals and mood from available audio. The sample uses editorial tags. Catalog mood estimates combine tempo, energy, acousticness and other audio features.'],
  ['03   Interpret','English and Hinglish rules turn requests into preferences and restrictions. When available, optional NVIDIA parsing sends your mood text to NVIDIA.'],
  ['04   Filter','The private ranker checks required and excluded tags before scoring. Missing evidence can disqualify a song. Release years need dated records.'],
- ['05   Rank','Catalog mode combines 13 audio profiles, genre labels and tempo to rank eligible tracks. The browser matcher counts matching tags instead.']
+ ['05   Rank','Catalog mode ranks eligible songs using 13 audio profiles, genre and tempo. Linked recordings also get model scores. The browser matcher counts matching tags instead.']
 ]){
  const step=el('button',label)
  $('.stages').append(step)
@@ -460,7 +460,7 @@ for(const [label,copy] of [
 }
 $('.stages button').click()
 try{
- const {libraryRun}=await (await fetch('./replay.json?v=p0bench2')).json()
+ const {libraryRun}=await (await fetch('./replay.json?v=p0bench3')).json()
  const {after,repeat,rules,checks}=libraryRun
  const seconds=ms=>(ms/1000).toFixed(2)+' s'
  function median(rows){
@@ -469,7 +469,7 @@ try{
    return seconds(sorted.length%2?sorted[i]:(sorted[i-1]+sorted[i])/2)
  }
  const ranked=after.filter(r=>r.count>0).length
- $('#verdict').textContent='Catalog · '+ranked+' of 10 returned songs with NVIDIA selected. Median '+median(after)+' including errors. Rules only '+median(rules)+'. Repeat '+median(repeat)+'. Nonempty mixes took '+median(after.filter(r=>r.count))+' at the median. One NVIDIA error recovered on repeat. Four requests rely on a small editorial pool.'
+ $('#verdict').textContent='Catalog · '+ranked+' of 10 returned songs with NVIDIA selected. Median '+median(after)+' across all outcomes. Rules only '+median(rules)+'. Repeat '+median(repeat)+'. Nonempty mixes took '+median(after.filter(r=>r.count))+' at the median. One NVIDIA error recovered on repeat. Four requests require evidence the models cannot provide. These stop before inference.'
  const examples=el('div','')
  examples.className='controls'
  examples.append(el('h3','Live API · Median of five requests without NVIDIA'))

@@ -642,25 +642,16 @@
     "after": [
       {
         "name": "Adrenaline and driving",
-        "ms": 2014,
-        "status": 200,
-        "count": 1,
-        "top": [
-          "Counting Stars"
-        ],
-        "artists": [
-          "OneRepublic"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Editorial estimate · melodic vocals without screaming. Unknown recordings excluded.",
-          "Editorial estimate · all EDM omitted. Unknown recordings excluded."
-        ]
+        "ms": 702,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Screamo scores cannot verify screaming or repeated EDM sections."
       },
       {
         "name": "Emotional contradiction",
-        "ms": 4414,
+        "ms": 2837,
         "status": 200,
         "count": 13,
         "top": [
@@ -673,7 +664,7 @@
           "Pritam, Arijit Singh, Sunidhi Chauhan",
           "Dua Lipa"
         ],
-        "pool": 97268,
+        "pool": 100771,
         "provider": "nvidia",
         "notes": [
           "Only editorially reviewed non-breakup tracks.",
@@ -682,7 +673,7 @@
       },
       {
         "name": "Hinglish",
-        "ms": 6516,
+        "ms": 7592,
         "status": 200,
         "count": 4,
         "top": [
@@ -695,7 +686,7 @@
           "Salim–Sulaiman, Sukhwinder Singh, Marianne D'Cruz, Jaideep Sahni",
           "Shankar-Ehsaan-Loy, Siddharth Mahadevan"
         ],
-        "pool": 97268,
+        "pool": 100771,
         "provider": "nvidia",
         "notes": [
           "Only editorially reviewed non-breakup tracks.",
@@ -705,110 +696,6 @@
       },
       {
         "name": "Multiple strict exclusions",
-        "ms": 7601,
-        "status": 200,
-        "count": 20,
-        "top": [
-          "I Ain't Worried",
-          "Everybody Talks",
-          "SOUVENIR"
-        ],
-        "artists": [
-          "OneRepublic",
-          "Neon Trees",
-          "BUMP OF CHICKEN"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": []
-      },
-      {
-        "name": "Cinematic excitement",
-        "ms": 1723,
-        "status": 200,
-        "count": 2,
-        "top": [
-          "Cornfield Chase",
-          "Experience"
-        ],
-        "artists": [
-          "Hans Zimmer",
-          "Ludovico Einaudi, Daniel Hope, I Virtuosi Italiani"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Editorial estimate · hopeful scores. Unknown recordings excluded.",
-          "Editorial estimate · gentle arrangements. Unknown recordings excluded."
-        ]
-      },
-      {
-        "name": "Conflicting musical preferences",
-        "ms": 3296,
-        "status": 200,
-        "count": 20,
-        "top": [
-          "Suspirium",
-          "You're in My Head",
-          "Better Days"
-        ],
-        "artists": [
-          "Thom Yorke",
-          "moow, Lotte Kestner",
-          "LAKEY INSPIRED"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Selected likely instrumentals to minimize vocal distraction."
-        ]
-      },
-      {
-        "name": "Complex Hinglish with context",
-        "ms": 1875,
-        "status": 200,
-        "count": 4,
-        "top": [
-          "Phir Se Ud Chala",
-          "bad guy",
-          "Param Sundari"
-        ],
-        "artists": [
-          "Mohit Chauhan",
-          "Billie Eilish",
-          "A.R. Rahman, Shreya Ghoshal"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Editorial estimate · outside conventional workout anthems. Unknown recordings excluded.",
-          "Loudness capped at −7 dB."
-        ]
-      },
-      {
-        "name": "Nostalgia without sadness",
-        "ms": 1522,
-        "status": 200,
-        "count": 9,
-        "top": [
-          "Fireflies",
-          "The Nights",
-          "Senorita"
-        ],
-        "artists": [
-          "Owl City",
-          "Avicii",
-          "Farhan Akhtar, Hrithik Roshan, Abhay Deol, Maria Del Mar Fernandez"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Matched album dates receive a preference boost.",
-          "Only editorially reviewed non-breakup tracks."
-        ]
-      },
-      {
-        "name": "Playlist progression",
         "ms": 12143,
         "status": 502,
         "count": 0,
@@ -817,139 +704,17 @@
         "detail": "NVIDIA did not return a usable interpretation."
       },
       {
-        "name": "Ultimate stress test",
-        "ms": 2123,
-        "status": 200,
-        "count": 3,
-        "top": [
-          "Luminous",
-          "Zinda",
-          "Natural Light"
-        ],
-        "artists": [
-          "Ludovico Einaudi",
-          "Shankar-Ehsaan-Loy, Siddharth Mahadevan",
-          "Ludovico Einaudi"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Editorial estimate · all rap omitted. Unknown recordings excluded.",
-          "Instrumental bookends with a motivational film song in the middle.",
-          "Only editorially reviewed non-breakup tracks."
-        ]
-      }
-    ],
-    "rules": [
-      {
-        "name": "Adrenaline and driving",
-        "ms": 515,
-        "status": 200,
-        "count": 8,
-        "top": [
-          "Levitating",
-          "Param Sundari",
-          "Counting Stars"
-        ],
-        "artists": [
-          "Dua Lipa",
-          "A.R. Rahman, Shreya Ghoshal",
-          "OneRepublic"
-        ],
-        "pool": 97268,
-        "provider": "local",
-        "notes": [
-          "Editorial estimate · melodic vocals without screaming. Unknown recordings excluded.",
-          "Editorial estimate · all EDM omitted. Unknown recordings excluded."
-        ]
-      },
-      {
-        "name": "Emotional contradiction",
-        "ms": 562,
-        "status": 200,
-        "count": 13,
-        "top": [
-          "Phir Se Ud Chala",
-          "Dilliwaali Girlfriend",
-          "Levitating"
-        ],
-        "artists": [
-          "Mohit Chauhan",
-          "Pritam, Arijit Singh, Sunidhi Chauhan",
-          "Dua Lipa"
-        ],
-        "pool": 97268,
-        "provider": "local",
-        "notes": [
-          "Only editorially reviewed non-breakup tracks.",
-          "Ordered from softer to more energetic tracks."
-        ]
-      },
-      {
-        "name": "Hinglish",
-        "ms": 160,
-        "status": 200,
-        "count": 4,
-        "top": [
-          "Phir Se Ud Chala",
-          "Chak De India",
-          "Zinda"
-        ],
-        "artists": [
-          "Mohit Chauhan",
-          "Salim–Sulaiman, Sukhwinder Singh, Marianne D'Cruz, Jaideep Sahni",
-          "Shankar-Ehsaan-Loy, Siddharth Mahadevan"
-        ],
-        "pool": 97268,
-        "provider": "local",
-        "notes": [
-          "Only editorially reviewed non-breakup tracks.",
-          "Loudness capped at −7 dB.",
-          "Ordered from softer to more energetic tracks."
-        ]
-      },
-      {
-        "name": "Multiple strict exclusions",
-        "ms": 708,
-        "status": 200,
-        "count": 20,
-        "top": [
-          "I Ain't Worried",
-          "Everybody Talks",
-          "SOUVENIR"
-        ],
-        "artists": [
-          "OneRepublic",
-          "Neon Trees",
-          "BUMP OF CHICKEN"
-        ],
-        "pool": 97268,
-        "provider": "local",
-        "notes": []
-      },
-      {
         "name": "Cinematic excitement",
-        "ms": 146,
-        "status": 200,
-        "count": 2,
-        "top": [
-          "Cornfield Chase",
-          "Experience"
-        ],
-        "artists": [
-          "Hans Zimmer",
-          "Ludovico Einaudi, Daniel Hope, I Virtuosi Italiani"
-        ],
-        "pool": 97268,
-        "provider": "local",
-        "notes": [
-          "Editorial estimate · hopeful scores. Unknown recordings excluded.",
-          "Editorial estimate · gentle arrangements. Unknown recordings excluded."
-        ]
+        "ms": 205,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Mood scores cannot verify absence of depressing content or aggression."
       },
       {
         "name": "Conflicting musical preferences",
-        "ms": 193,
+        "ms": 7154,
         "status": 200,
         "count": 20,
         "top": [
@@ -962,51 +727,38 @@
           "moow, Lotte Kestner",
           "LAKEY INSPIRED"
         ],
-        "pool": 97268,
-        "provider": "local",
+        "pool": 100771,
+        "provider": "nvidia",
         "notes": [
           "Selected likely instrumentals to minimize vocal distraction."
         ]
       },
       {
         "name": "Complex Hinglish with context",
-        "ms": 143,
-        "status": 200,
-        "count": 4,
-        "top": [
-          "Phir Se Ud Chala",
-          "bad guy",
-          "Param Sundari"
-        ],
-        "artists": [
-          "Mohit Chauhan",
-          "Billie Eilish",
-          "A.R. Rahman, Shreya Ghoshal"
-        ],
-        "pool": 97268,
-        "provider": "local",
-        "notes": [
-          "Editorial estimate · outside conventional workout anthems. Unknown recordings excluded.",
-          "Loudness capped at −7 dB."
-        ]
+        "ms": 245,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Typical gym music has no reliable label. Specify an artist or genre instead."
       },
       {
         "name": "Nostalgia without sadness",
-        "ms": 164,
+        "ms": 1942,
         "status": 200,
-        "count": 12,
+        "count": 9,
         "top": [
-          "The Nights",
           "Fireflies",
-          "Senorita"
+          "Dilliwaali Girlfriend",
+          "The Nights"
         ],
         "artists": [
-          "Avicii",
           "Owl City",
-          "Farhan Akhtar, Hrithik Roshan, Abhay Deol, Maria Del Mar Fernandez"
+          "Pritam, Arijit Singh, Sunidhi Chauhan",
+          "Avicii"
         ],
-        "pool": 97268,
-        "provider": "local",
+        "pool": 100771,
+        "provider": "nvidia",
         "notes": [
           "Matched album dates receive a preference boost.",
           "Only editorially reviewed non-breakup tracks."
@@ -1014,71 +766,48 @@
       },
       {
         "name": "Playlist progression",
-        "ms": 1035,
+        "ms": 3278,
         "status": 200,
         "count": 20,
         "top": [
-          "Herinneringen",
-          "Tiniebla",
-          "Blanket of White"
+          "Gymnopédie No. 1",
+          "Hourglass",
+          "To Let Go"
         ],
         "artists": [
-          "Sohn Aelia",
-          "Pearl Melendez",
-          "Sleepy Clouds"
+          "Erik Satie, Philippe Entremont",
+          "Jiří Horák",
+          "Anna Landström"
         ],
-        "pool": 97268,
-        "provider": "local",
+        "pool": 100771,
+        "provider": "nvidia",
         "notes": [
           "Four stages from calm through peak energy and back."
         ]
       },
       {
         "name": "Ultimate stress test",
-        "ms": 146,
-        "status": 200,
-        "count": 3,
-        "top": [
-          "Luminous",
-          "Zinda",
-          "Natural Light"
-        ],
-        "artists": [
-          "Ludovico Einaudi",
-          "Shankar-Ehsaan-Loy, Siddharth Mahadevan",
-          "Ludovico Einaudi"
-        ],
-        "pool": 97268,
-        "provider": "local",
-        "notes": [
-          "Editorial estimate · all rap omitted. Unknown recordings excluded.",
-          "Instrumental bookends with a motivational film song in the middle.",
-          "Only editorially reviewed non-breakup tracks."
-        ]
+        "ms": 435,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Mood scores cannot verify absence of depressing content or aggression."
       }
     ],
     "repeat": [
       {
         "name": "Adrenaline and driving",
-        "ms": 529,
-        "status": 200,
-        "count": 1,
-        "top": [
-          "Counting Stars"
-        ],
-        "artists": [
-          "OneRepublic"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Editorial estimate · melodic vocals without screaming. Unknown recordings excluded.",
-          "Editorial estimate · all EDM omitted. Unknown recordings excluded."
-        ]
+        "ms": 696,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Screamo scores cannot verify screaming or repeated EDM sections."
       },
       {
         "name": "Emotional contradiction",
-        "ms": 230,
+        "ms": 185,
         "status": 200,
         "count": 13,
         "top": [
@@ -1091,7 +820,7 @@
           "Pritam, Arijit Singh, Sunidhi Chauhan",
           "Dua Lipa"
         ],
-        "pool": 97268,
+        "pool": 100771,
         "provider": "nvidia",
         "notes": [
           "Only editorially reviewed non-breakup tracks.",
@@ -1100,7 +829,7 @@
       },
       {
         "name": "Hinglish",
-        "ms": 142,
+        "ms": 273,
         "status": 200,
         "count": 4,
         "top": [
@@ -1113,7 +842,7 @@
           "Salim–Sulaiman, Sukhwinder Singh, Marianne D'Cruz, Jaideep Sahni",
           "Shankar-Ehsaan-Loy, Siddharth Mahadevan"
         ],
-        "pool": 97268,
+        "pool": 100771,
         "provider": "nvidia",
         "notes": [
           "Only editorially reviewed non-breakup tracks.",
@@ -1123,46 +852,35 @@
       },
       {
         "name": "Multiple strict exclusions",
-        "ms": 689,
+        "ms": 3515,
         "status": 200,
         "count": 20,
         "top": [
-          "I Ain't Worried",
           "Everybody Talks",
-          "SOUVENIR"
+          "Out of My League",
+          "Prom Queen"
         ],
         "artists": [
-          "OneRepublic",
           "Neon Trees",
-          "BUMP OF CHICKEN"
+          "Fitz and The Tantrums",
+          "Beach Bunny"
         ],
-        "pool": 97268,
+        "pool": 100771,
         "provider": "nvidia",
         "notes": []
       },
       {
         "name": "Cinematic excitement",
-        "ms": 127,
-        "status": 200,
-        "count": 2,
-        "top": [
-          "Cornfield Chase",
-          "Experience"
-        ],
-        "artists": [
-          "Hans Zimmer",
-          "Ludovico Einaudi, Daniel Hope, I Virtuosi Italiani"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Editorial estimate · hopeful scores. Unknown recordings excluded.",
-          "Editorial estimate · gentle arrangements. Unknown recordings excluded."
-        ]
+        "ms": 122,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Mood scores cannot verify absence of depressing content or aggression."
       },
       {
         "name": "Conflicting musical preferences",
-        "ms": 226,
+        "ms": 244,
         "status": 200,
         "count": 20,
         "top": [
@@ -1175,7 +893,7 @@
           "moow, Lotte Kestner",
           "LAKEY INSPIRED"
         ],
-        "pool": 97268,
+        "pool": 100771,
         "provider": "nvidia",
         "notes": [
           "Selected likely instrumentals to minimize vocal distraction."
@@ -1183,42 +901,29 @@
       },
       {
         "name": "Complex Hinglish with context",
-        "ms": 145,
-        "status": 200,
-        "count": 4,
-        "top": [
-          "Phir Se Ud Chala",
-          "bad guy",
-          "Param Sundari"
-        ],
-        "artists": [
-          "Mohit Chauhan",
-          "Billie Eilish",
-          "A.R. Rahman, Shreya Ghoshal"
-        ],
-        "pool": 97268,
-        "provider": "nvidia",
-        "notes": [
-          "Editorial estimate · outside conventional workout anthems. Unknown recordings excluded.",
-          "Loudness capped at −7 dB."
-        ]
+        "ms": 136,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Typical gym music has no reliable label. Specify an artist or genre instead."
       },
       {
         "name": "Nostalgia without sadness",
-        "ms": 129,
+        "ms": 131,
         "status": 200,
         "count": 9,
         "top": [
           "Fireflies",
-          "The Nights",
-          "Senorita"
+          "Dilliwaali Girlfriend",
+          "The Nights"
         ],
         "artists": [
           "Owl City",
-          "Avicii",
-          "Farhan Akhtar, Hrithik Roshan, Abhay Deol, Maria Del Mar Fernandez"
+          "Pritam, Arijit Singh, Sunidhi Chauhan",
+          "Avicii"
         ],
-        "pool": 97268,
+        "pool": 100771,
         "provider": "nvidia",
         "notes": [
           "Matched album dates receive a preference boost.",
@@ -1227,20 +932,20 @@
       },
       {
         "name": "Playlist progression",
-        "ms": 7175,
+        "ms": 1881,
         "status": 200,
         "count": 20,
         "top": [
-          "Herinneringen",
-          "Tiniebla",
-          "Blanket of White"
+          "Gymnopédie No. 1",
+          "Hourglass",
+          "To Let Go"
         ],
         "artists": [
-          "Sohn Aelia",
-          "Pearl Melendez",
-          "Sleepy Clouds"
+          "Erik Satie, Philippe Entremont",
+          "Jiří Horák",
+          "Anna Landström"
         ],
-        "pool": 97268,
+        "pool": 100771,
         "provider": "nvidia",
         "notes": [
           "Four stages from calm through peak energy and back."
@@ -1248,26 +953,178 @@
       },
       {
         "name": "Ultimate stress test",
-        "ms": 141,
+        "ms": 135,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Mood scores cannot verify absence of depressing content or aggression."
+      }
+    ],
+    "rules": [
+      {
+        "name": "Adrenaline and driving",
+        "ms": 665,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Screamo scores cannot verify screaming or repeated EDM sections."
+      },
+      {
+        "name": "Emotional contradiction",
+        "ms": 381,
         "status": 200,
-        "count": 3,
+        "count": 13,
         "top": [
-          "Luminous",
-          "Zinda",
-          "Natural Light"
+          "Phir Se Ud Chala",
+          "Dilliwaali Girlfriend",
+          "Levitating"
         ],
         "artists": [
-          "Ludovico Einaudi",
-          "Shankar-Ehsaan-Loy, Siddharth Mahadevan",
-          "Ludovico Einaudi"
+          "Mohit Chauhan",
+          "Pritam, Arijit Singh, Sunidhi Chauhan",
+          "Dua Lipa"
         ],
-        "pool": 97268,
-        "provider": "nvidia",
+        "pool": 100771,
+        "provider": "local",
         "notes": [
-          "Editorial estimate · all rap omitted. Unknown recordings excluded.",
-          "Instrumental bookends with a motivational film song in the middle.",
+          "Only editorially reviewed non-breakup tracks.",
+          "Ordered from softer to more energetic tracks."
+        ]
+      },
+      {
+        "name": "Hinglish",
+        "ms": 316,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "Chak De India",
+          "Zinda"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Salim–Sulaiman, Sukhwinder Singh, Marianne D'Cruz, Jaideep Sahni",
+          "Shankar-Ehsaan-Loy, Siddharth Mahadevan"
+        ],
+        "pool": 100771,
+        "provider": "local",
+        "notes": [
+          "Only editorially reviewed non-breakup tracks.",
+          "Loudness capped at −7 dB.",
+          "Ordered from softer to more energetic tracks."
+        ]
+      },
+      {
+        "name": "Multiple strict exclusions",
+        "ms": 870,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "Everybody Talks",
+          "Out of My League",
+          "Sweater Weather"
+        ],
+        "artists": [
+          "Neon Trees",
+          "Fitz and The Tantrums",
+          "The Neighbourhood"
+        ],
+        "pool": 100771,
+        "provider": "local",
+        "notes": []
+      },
+      {
+        "name": "Cinematic excitement",
+        "ms": 176,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Mood scores cannot verify absence of depressing content or aggression."
+      },
+      {
+        "name": "Conflicting musical preferences",
+        "ms": 273,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "Suspirium",
+          "You're in My Head",
+          "Better Days"
+        ],
+        "artists": [
+          "Thom Yorke",
+          "moow, Lotte Kestner",
+          "LAKEY INSPIRED"
+        ],
+        "pool": 100771,
+        "provider": "local",
+        "notes": [
+          "Selected likely instrumentals to minimize vocal distraction."
+        ]
+      },
+      {
+        "name": "Complex Hinglish with context",
+        "ms": 152,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Typical gym music has no reliable label. Specify an artist or genre instead."
+      },
+      {
+        "name": "Nostalgia without sadness",
+        "ms": 145,
+        "status": 200,
+        "count": 12,
+        "top": [
+          "Dilliwaali Girlfriend",
+          "The Nights",
+          "Fireflies"
+        ],
+        "artists": [
+          "Pritam, Arijit Singh, Sunidhi Chauhan",
+          "Avicii",
+          "Owl City"
+        ],
+        "pool": 100771,
+        "provider": "local",
+        "notes": [
+          "Matched album dates receive a preference boost.",
           "Only editorially reviewed non-breakup tracks."
         ]
+      },
+      {
+        "name": "Playlist progression",
+        "ms": 1973,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "Gymnopédie No. 1",
+          "Hourglass",
+          "To Let Go"
+        ],
+        "artists": [
+          "Erik Satie, Philippe Entremont",
+          "Jiří Horák",
+          "Anna Landström"
+        ],
+        "pool": 100771,
+        "provider": "local",
+        "notes": [
+          "Four stages from calm through peak energy and back."
+        ]
+      },
+      {
+        "name": "Ultimate stress test",
+        "ms": 153,
+        "status": 422,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "Mood scores cannot verify absence of depressing content or aggression."
       }
     ],
     "checks": [
@@ -1276,13 +1133,13 @@
         "identified": 500,
         "count": 20,
         "ms": [
-          538,
-          113,
-          119,
-          124,
-          111
+          293,
+          301,
+          108,
+          137,
+          164
         ],
-        "median": 119,
+        "median": 164,
         "top": [
           "Soul Sacrifice",
           "Gangnam Style (강남스타일)",
@@ -1291,20 +1148,20 @@
       },
       {
         "prompt": "sukoon wale Hindi gaane",
-        "identified": 97268,
+        "identified": 100771,
         "count": 20,
         "ms": [
-          189,
-          191,
-          288,
-          299,
-          206
+          205,
+          182,
+          227,
+          197,
+          189
         ],
-        "median": 206,
+        "median": 197,
         "top": [
           "Tum Hi Aana (Sad Version) [From \"Marjaavaan\"]",
-          "Kasoor (From \"Dhamaka\") - Acoustic",
-          "Saibo - Lofi Flip"
+          "Tumhein Mohabbat",
+          "Kasoor (From \"Dhamaka\") - Acoustic"
         ]
       }
     ]
@@ -2646,5 +2503,796 @@
         "audio": 0.0566
       }
     }
-  }
+  },
+  "experiment11": {
+    "after": [
+      {
+        "name": "Adrenaline and driving",
+        "ms": 2014,
+        "status": 200,
+        "count": 1,
+        "top": [
+          "Counting Stars"
+        ],
+        "artists": [
+          "OneRepublic"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Editorial estimate · melodic vocals without screaming. Unknown recordings excluded.",
+          "Editorial estimate · all EDM omitted. Unknown recordings excluded."
+        ]
+      },
+      {
+        "name": "Emotional contradiction",
+        "ms": 4414,
+        "status": 200,
+        "count": 13,
+        "top": [
+          "Phir Se Ud Chala",
+          "Dilliwaali Girlfriend",
+          "Levitating"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Pritam, Arijit Singh, Sunidhi Chauhan",
+          "Dua Lipa"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Only editorially reviewed non-breakup tracks.",
+          "Ordered from softer to more energetic tracks."
+        ]
+      },
+      {
+        "name": "Hinglish",
+        "ms": 6516,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "Chak De India",
+          "Zinda"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Salim–Sulaiman, Sukhwinder Singh, Marianne D'Cruz, Jaideep Sahni",
+          "Shankar-Ehsaan-Loy, Siddharth Mahadevan"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Only editorially reviewed non-breakup tracks.",
+          "Loudness capped at −7 dB.",
+          "Ordered from softer to more energetic tracks."
+        ]
+      },
+      {
+        "name": "Multiple strict exclusions",
+        "ms": 7601,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "I Ain't Worried",
+          "Everybody Talks",
+          "SOUVENIR"
+        ],
+        "artists": [
+          "OneRepublic",
+          "Neon Trees",
+          "BUMP OF CHICKEN"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": []
+      },
+      {
+        "name": "Cinematic excitement",
+        "ms": 1723,
+        "status": 200,
+        "count": 2,
+        "top": [
+          "Cornfield Chase",
+          "Experience"
+        ],
+        "artists": [
+          "Hans Zimmer",
+          "Ludovico Einaudi, Daniel Hope, I Virtuosi Italiani"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Editorial estimate · hopeful scores. Unknown recordings excluded.",
+          "Editorial estimate · gentle arrangements. Unknown recordings excluded."
+        ]
+      },
+      {
+        "name": "Conflicting musical preferences",
+        "ms": 3296,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "Suspirium",
+          "You're in My Head",
+          "Better Days"
+        ],
+        "artists": [
+          "Thom Yorke",
+          "moow, Lotte Kestner",
+          "LAKEY INSPIRED"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Selected likely instrumentals to minimize vocal distraction."
+        ]
+      },
+      {
+        "name": "Complex Hinglish with context",
+        "ms": 1875,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "bad guy",
+          "Param Sundari"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Billie Eilish",
+          "A.R. Rahman, Shreya Ghoshal"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Editorial estimate · outside conventional workout anthems. Unknown recordings excluded.",
+          "Loudness capped at −7 dB."
+        ]
+      },
+      {
+        "name": "Nostalgia without sadness",
+        "ms": 1522,
+        "status": 200,
+        "count": 9,
+        "top": [
+          "Fireflies",
+          "The Nights",
+          "Senorita"
+        ],
+        "artists": [
+          "Owl City",
+          "Avicii",
+          "Farhan Akhtar, Hrithik Roshan, Abhay Deol, Maria Del Mar Fernandez"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Matched album dates receive a preference boost.",
+          "Only editorially reviewed non-breakup tracks."
+        ]
+      },
+      {
+        "name": "Playlist progression",
+        "ms": 12143,
+        "status": 502,
+        "count": 0,
+        "top": [],
+        "artists": [],
+        "detail": "NVIDIA did not return a usable interpretation."
+      },
+      {
+        "name": "Ultimate stress test",
+        "ms": 2123,
+        "status": 200,
+        "count": 3,
+        "top": [
+          "Luminous",
+          "Zinda",
+          "Natural Light"
+        ],
+        "artists": [
+          "Ludovico Einaudi",
+          "Shankar-Ehsaan-Loy, Siddharth Mahadevan",
+          "Ludovico Einaudi"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Editorial estimate · all rap omitted. Unknown recordings excluded.",
+          "Instrumental bookends with a motivational film song in the middle.",
+          "Only editorially reviewed non-breakup tracks."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "name": "Adrenaline and driving",
+        "ms": 515,
+        "status": 200,
+        "count": 8,
+        "top": [
+          "Levitating",
+          "Param Sundari",
+          "Counting Stars"
+        ],
+        "artists": [
+          "Dua Lipa",
+          "A.R. Rahman, Shreya Ghoshal",
+          "OneRepublic"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Editorial estimate · melodic vocals without screaming. Unknown recordings excluded.",
+          "Editorial estimate · all EDM omitted. Unknown recordings excluded."
+        ]
+      },
+      {
+        "name": "Emotional contradiction",
+        "ms": 562,
+        "status": 200,
+        "count": 13,
+        "top": [
+          "Phir Se Ud Chala",
+          "Dilliwaali Girlfriend",
+          "Levitating"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Pritam, Arijit Singh, Sunidhi Chauhan",
+          "Dua Lipa"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Only editorially reviewed non-breakup tracks.",
+          "Ordered from softer to more energetic tracks."
+        ]
+      },
+      {
+        "name": "Hinglish",
+        "ms": 160,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "Chak De India",
+          "Zinda"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Salim–Sulaiman, Sukhwinder Singh, Marianne D'Cruz, Jaideep Sahni",
+          "Shankar-Ehsaan-Loy, Siddharth Mahadevan"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Only editorially reviewed non-breakup tracks.",
+          "Loudness capped at −7 dB.",
+          "Ordered from softer to more energetic tracks."
+        ]
+      },
+      {
+        "name": "Multiple strict exclusions",
+        "ms": 708,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "I Ain't Worried",
+          "Everybody Talks",
+          "SOUVENIR"
+        ],
+        "artists": [
+          "OneRepublic",
+          "Neon Trees",
+          "BUMP OF CHICKEN"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": []
+      },
+      {
+        "name": "Cinematic excitement",
+        "ms": 146,
+        "status": 200,
+        "count": 2,
+        "top": [
+          "Cornfield Chase",
+          "Experience"
+        ],
+        "artists": [
+          "Hans Zimmer",
+          "Ludovico Einaudi, Daniel Hope, I Virtuosi Italiani"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Editorial estimate · hopeful scores. Unknown recordings excluded.",
+          "Editorial estimate · gentle arrangements. Unknown recordings excluded."
+        ]
+      },
+      {
+        "name": "Conflicting musical preferences",
+        "ms": 193,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "Suspirium",
+          "You're in My Head",
+          "Better Days"
+        ],
+        "artists": [
+          "Thom Yorke",
+          "moow, Lotte Kestner",
+          "LAKEY INSPIRED"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Selected likely instrumentals to minimize vocal distraction."
+        ]
+      },
+      {
+        "name": "Complex Hinglish with context",
+        "ms": 143,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "bad guy",
+          "Param Sundari"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Billie Eilish",
+          "A.R. Rahman, Shreya Ghoshal"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Editorial estimate · outside conventional workout anthems. Unknown recordings excluded.",
+          "Loudness capped at −7 dB."
+        ]
+      },
+      {
+        "name": "Nostalgia without sadness",
+        "ms": 164,
+        "status": 200,
+        "count": 12,
+        "top": [
+          "The Nights",
+          "Fireflies",
+          "Senorita"
+        ],
+        "artists": [
+          "Avicii",
+          "Owl City",
+          "Farhan Akhtar, Hrithik Roshan, Abhay Deol, Maria Del Mar Fernandez"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Matched album dates receive a preference boost.",
+          "Only editorially reviewed non-breakup tracks."
+        ]
+      },
+      {
+        "name": "Playlist progression",
+        "ms": 1035,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "Herinneringen",
+          "Tiniebla",
+          "Blanket of White"
+        ],
+        "artists": [
+          "Sohn Aelia",
+          "Pearl Melendez",
+          "Sleepy Clouds"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Four stages from calm through peak energy and back."
+        ]
+      },
+      {
+        "name": "Ultimate stress test",
+        "ms": 146,
+        "status": 200,
+        "count": 3,
+        "top": [
+          "Luminous",
+          "Zinda",
+          "Natural Light"
+        ],
+        "artists": [
+          "Ludovico Einaudi",
+          "Shankar-Ehsaan-Loy, Siddharth Mahadevan",
+          "Ludovico Einaudi"
+        ],
+        "pool": 97268,
+        "provider": "local",
+        "notes": [
+          "Editorial estimate · all rap omitted. Unknown recordings excluded.",
+          "Instrumental bookends with a motivational film song in the middle.",
+          "Only editorially reviewed non-breakup tracks."
+        ]
+      }
+    ],
+    "repeat": [
+      {
+        "name": "Adrenaline and driving",
+        "ms": 529,
+        "status": 200,
+        "count": 1,
+        "top": [
+          "Counting Stars"
+        ],
+        "artists": [
+          "OneRepublic"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Editorial estimate · melodic vocals without screaming. Unknown recordings excluded.",
+          "Editorial estimate · all EDM omitted. Unknown recordings excluded."
+        ]
+      },
+      {
+        "name": "Emotional contradiction",
+        "ms": 230,
+        "status": 200,
+        "count": 13,
+        "top": [
+          "Phir Se Ud Chala",
+          "Dilliwaali Girlfriend",
+          "Levitating"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Pritam, Arijit Singh, Sunidhi Chauhan",
+          "Dua Lipa"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Only editorially reviewed non-breakup tracks.",
+          "Ordered from softer to more energetic tracks."
+        ]
+      },
+      {
+        "name": "Hinglish",
+        "ms": 142,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "Chak De India",
+          "Zinda"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Salim–Sulaiman, Sukhwinder Singh, Marianne D'Cruz, Jaideep Sahni",
+          "Shankar-Ehsaan-Loy, Siddharth Mahadevan"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Only editorially reviewed non-breakup tracks.",
+          "Loudness capped at −7 dB.",
+          "Ordered from softer to more energetic tracks."
+        ]
+      },
+      {
+        "name": "Multiple strict exclusions",
+        "ms": 689,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "I Ain't Worried",
+          "Everybody Talks",
+          "SOUVENIR"
+        ],
+        "artists": [
+          "OneRepublic",
+          "Neon Trees",
+          "BUMP OF CHICKEN"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": []
+      },
+      {
+        "name": "Cinematic excitement",
+        "ms": 127,
+        "status": 200,
+        "count": 2,
+        "top": [
+          "Cornfield Chase",
+          "Experience"
+        ],
+        "artists": [
+          "Hans Zimmer",
+          "Ludovico Einaudi, Daniel Hope, I Virtuosi Italiani"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Editorial estimate · hopeful scores. Unknown recordings excluded.",
+          "Editorial estimate · gentle arrangements. Unknown recordings excluded."
+        ]
+      },
+      {
+        "name": "Conflicting musical preferences",
+        "ms": 226,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "Suspirium",
+          "You're in My Head",
+          "Better Days"
+        ],
+        "artists": [
+          "Thom Yorke",
+          "moow, Lotte Kestner",
+          "LAKEY INSPIRED"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Selected likely instrumentals to minimize vocal distraction."
+        ]
+      },
+      {
+        "name": "Complex Hinglish with context",
+        "ms": 145,
+        "status": 200,
+        "count": 4,
+        "top": [
+          "Phir Se Ud Chala",
+          "bad guy",
+          "Param Sundari"
+        ],
+        "artists": [
+          "Mohit Chauhan",
+          "Billie Eilish",
+          "A.R. Rahman, Shreya Ghoshal"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Editorial estimate · outside conventional workout anthems. Unknown recordings excluded.",
+          "Loudness capped at −7 dB."
+        ]
+      },
+      {
+        "name": "Nostalgia without sadness",
+        "ms": 129,
+        "status": 200,
+        "count": 9,
+        "top": [
+          "Fireflies",
+          "The Nights",
+          "Senorita"
+        ],
+        "artists": [
+          "Owl City",
+          "Avicii",
+          "Farhan Akhtar, Hrithik Roshan, Abhay Deol, Maria Del Mar Fernandez"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Matched album dates receive a preference boost.",
+          "Only editorially reviewed non-breakup tracks."
+        ]
+      },
+      {
+        "name": "Playlist progression",
+        "ms": 7175,
+        "status": 200,
+        "count": 20,
+        "top": [
+          "Herinneringen",
+          "Tiniebla",
+          "Blanket of White"
+        ],
+        "artists": [
+          "Sohn Aelia",
+          "Pearl Melendez",
+          "Sleepy Clouds"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Four stages from calm through peak energy and back."
+        ]
+      },
+      {
+        "name": "Ultimate stress test",
+        "ms": 141,
+        "status": 200,
+        "count": 3,
+        "top": [
+          "Luminous",
+          "Zinda",
+          "Natural Light"
+        ],
+        "artists": [
+          "Ludovico Einaudi",
+          "Shankar-Ehsaan-Loy, Siddharth Mahadevan",
+          "Ludovico Einaudi"
+        ],
+        "pool": 97268,
+        "provider": "nvidia",
+        "notes": [
+          "Editorial estimate · all rap omitted. Unknown recordings excluded.",
+          "Instrumental bookends with a motivational film song in the middle.",
+          "Only editorially reviewed non-breakup tracks."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "prompt": "energetic and groovy",
+        "identified": 500,
+        "count": 20,
+        "ms": [
+          538,
+          113,
+          119,
+          124,
+          111
+        ],
+        "median": 119,
+        "top": [
+          "Soul Sacrifice",
+          "Gangnam Style (강남스타일)",
+          "KESI - Remix"
+        ]
+      },
+      {
+        "prompt": "sukoon wale Hindi gaane",
+        "identified": 97268,
+        "count": 20,
+        "ms": [
+          189,
+          191,
+          288,
+          299,
+          206
+        ],
+        "median": 206,
+        "top": [
+          "Tum Hi Aana (Sad Version) [From \"Marjaavaan\"]",
+          "Kasoor (From \"Dhamaka\") - Acoustic",
+          "Saibo - Lofi Flip"
+        ]
+      }
+    ]
+  },
+  "audioMetrics": {
+    "chill": {
+      "base": 0.013126,
+      "dims": 150,
+      "positives": 88,
+      "selected": 0.020419
+    },
+    "electronic": {
+      "base": 0.414192,
+      "dims": 150,
+      "positives": 2042,
+      "selected": 0.440386
+    },
+    "happy": {
+      "base": 0.004982,
+      "dims": 150,
+      "positives": 31,
+      "selected": 0.005297
+    },
+    "instrumental": {
+      "base": 0.220937,
+      "dims": 150,
+      "positives": 452,
+      "selected": 0.220686
+    },
+    "phonk": {
+      "base": 0.000377,
+      "dims": 150,
+      "positives": 1,
+      "selected": 0.000412
+    },
+    "rap": {
+      "base": 0.556161,
+      "dims": 150,
+      "positives": 768,
+      "selected": 0.599071
+    },
+    "rock": {
+      "base": 0.483143,
+      "dims": 150,
+      "positives": 4726,
+      "selected": 0.523113
+    },
+    "sad": {
+      "base": 0.022916,
+      "dims": 50,
+      "positives": 85,
+      "selected": 0.022916
+    },
+    "screamo": {
+      "base": 0.027859,
+      "dims": 150,
+      "positives": 92,
+      "selected": 0.025805
+    },
+    "soundtrack": {
+      "base": 0.161059,
+      "dims": 150,
+      "positives": 348,
+      "selected": 0.165612
+    }
+  },
+  "reranking": [
+    [
+      "calm",
+      20,
+      0,
+      0,
+      "Clair de Lune, L. 32"
+    ],
+    [
+      "happy",
+      20,
+      8,
+      13,
+      "Super Freaky Girl"
+    ],
+    [
+      "sad",
+      20,
+      4,
+      15,
+      "Clair de Lune, L. 32"
+    ],
+    [
+      "dreamy",
+      20,
+      1,
+      6,
+      "Itsy bitsy spider"
+    ],
+    [
+      "cinematic",
+      20,
+      7,
+      17,
+      "Experience"
+    ],
+    [
+      "rock",
+      20,
+      20,
+      19,
+      "Sex, Drugs, Etc."
+    ],
+    [
+      "electronic",
+      20,
+      17,
+      20,
+      "Glue"
+    ],
+    [
+      "instrumental",
+      20,
+      13,
+      18,
+      "Cornfield Chase"
+    ]
+  ]
 }
