@@ -8,7 +8,7 @@
 <title>Moodify — Find your groove</title>
 <link rel="icon" href="sleeve.svg">
 <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=library10">
+<link rel="stylesheet" href="style.css?v=p0bench1">
 </head>
 <body>
 <header>
@@ -87,7 +87,7 @@
       <div id="overview" class="grid">
         <article class="library"><h3>Indexed recordings</h3><strong id="size"></strong><div id="collage" aria-hidden="true"></div></article>
         <article><h3>65-song sample</h3><div class="split"><div class="donut" aria-hidden="true"></div><div id="languages"></div></div></article>
-        <article><h3>Hindi recordings</h3><strong>537</strong><p>Language metadata matched by track ID</p></article>
+        <article><h3>Hindi recordings</h3><strong>543</strong><p>Rankable Hindi tracks · 2,402 more IDs have metadata only</p></article>
         <article class="bars"><h3>Sample mood distribution</h3><div id="moods"></div><p>A track can have several mood tags.</p></article>
         <article><h3>Input formats</h3><strong>4</strong><p>Paste text or upload TXT, CSV or JSON. Up to 500 entries.</p></article>
       </div>
@@ -102,14 +102,15 @@
         <article class="research"><small>Beyond the demo · Research tools</small><h3>From audio to a playlist</h3><div class="stages"></div><p id="researchText"></p></article>
       </div>
       <div id="evaluation" class="grid" hidden>
-        <article class="replay"><small>Catalog · 97,267 tracks</small><h3>English &amp; Hinglish stress test</h3><p id="verdict"></p><div id="runs"></div></article>
+        <article class="replay"><small>Catalog · 97,268 tracks</small><h3>English &amp; Hinglish stress test</h3><p id="verdict"></p><div id="runs"></div></article>
         <article class="wide"><h3>Browser latency <span>ms</span></h3><div id="times"></div><p>100 local runs per case. The 500 rows repeat 65 songs. Includes parsing and ranking, excludes rendering and network time.</p></article>
         <article><h3>Offline baseline</h3><strong id="complex"></strong><p>The browser-only matcher needed clarification on all ten prompts without NVIDIA.</p><a href="https://github.com/aarush-srivastava7812/moodify-web/blob/main/tests/complex.json">See prompts ↗</a></article>
         <article><h3>Exclusion checks</h3><strong id="rules"></strong><p>Artist, title, rap and instrumental filters on the sample catalog.</p></article>
         <article><h3>Precision at 10</h3><strong id="precision"></strong><p>Share of the first ten songs listeners rate as relevant.</p></article>
+        <article class="wide"><h3>Offline mood models</h3><p>Average precision on 12,382 held-out tracks from unseen artists</p><p>Happy 3.65% · Sad 9.35% · Relaxing 11.37% · Party 5.34%</p><p>These scores measure artist tags. Listener ratings are still pending.</p></article>
         <article><h3>Ranking quality</h3><strong id="ndcg"></strong><p>NDCG@10 measures how high listeners’ preferred tracks rank.</p></article>
       </div>
-      <div class="labfoot"><span>13 audio profiles · 33,670 dated tracks</span><a href="https://github.com/aarush-srivastava7812/moodify-web/tree/main/report">Technical report ↗</a></div>
+      <div class="labfoot"><span>13 audio profiles · 33,671 dated tracks</span><a href="https://github.com/aarush-srivastava7812/moodify-web/tree/main/report">Technical report ↗</a></div>
     </div>
   </section>
 </main>
@@ -133,5 +134,5 @@
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 4 3l5 7q1 2 3 2h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 </defs></svg>
-<script type="module" src="app.js?v=library10"></script>
+<script type="module" src="app.js?v=p0bench1"></script>
 </body></html>

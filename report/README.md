@@ -1,5 +1,47 @@
 # Moodify technical report
 
+## Experiment 10 · P0 on Render Free
+
+The live website returned six mixes and four clarification requests. All six successful responses identified NVIDIA as the parser. The other prompts stopped at unsupported constraints. No listener has scored the recommendations. The 60% response rate measures availability of results.
+
+Median click to ready was 1793.5 ms across all ten, 2083 ms among nonempty first requests, 206.5 ms on the second pass and 238.5 ms with local rules. Experiment 09 recorded 1,944.5 ms overall and 3,347.5 ms for nonempty requests. These are single passes on a shared warm service with overlapping rules and API checks. Network conditions and caches vary. No cold-start or sustained throughput claim.
+
+| Prompt | Rules ms | NVIDIA selected ms | Repeat ms | Tracks | First three or reason |
+| --- | ---: | ---: | ---: | --- | --- |
+| Adrenaline and driving | 768 | 385 | 730 | Clarify | The index has no verified screaming, repetition or aggression labels. |
+| Emotional contradiction | 256 | 1944 | 187 | 13 | Phir Se Ud Chala, Dilliwaali Girlfriend, Levitating |
+| Hinglish | 221 | 1868 | 226 | 4 | Phir Se Ud Chala, Chak De India, Zinda |
+| Multiple strict exclusions | 822 | 3337 | 1037 | 20 | Everybody Talks, Beggin', Out of My League |
+| Cinematic excitement | 133 | 159 | 128 | Clarify | The index has no verified screaming, repetition or aggression labels. |
+| Conflicting musical preferences | 193 | 2222 | 307 | 20 | You're in My Head, Suspirium, Better Days |
+| Complex Hinglish with context | 418 | 145 | 129 | Clarify | A gym stereotype is not a verifiable exclusion. Name a genre or artist to omit. |
+| Nostalgia without sadness | 144 | 1719 | 156 | 9 | Fireflies, The Nights, Senorita |
+| Playlist progression | 1693 | 3628 | 1185 | 20 | Herinneringen, Tiniebla, Blanket of White |
+| Ultimate stress test | 138 | 150 | 134 | Clarify | Aggressive rap is not reliably distinguished from other rap. Try excluding all rap. |
+
+The separate API replay identified all 500 distinct, preselected catalog entries and returned 20 songs in a median 190 ms. Hindi search returned 20 in 200 ms. Both used five requests without NVIDIA. This tests known titles and artists and says little about arbitrary playlists. See [raw timing rows](../site/replay.json) and [prompt fixture](../tests/complex.json).
+
+### What changed in production
+
+97,268 recordings have numeric features. 543 have Hindi labels, up from 537. The importer also checks normalized titles, main artist and a 1.5-second duration tolerance, which can misidentify versions. An additional 2,402 Hindi source IDs are searchable via the metadata API only and may include alternate releases. They do not increase the ranking pool.
+
+Genres come from metadata. Vocal hints use instrumentalness and speechiness thresholds. Thirteen mood scores use descriptors. For staged requests, the ranker now compares seven numeric features with the last accepted song inside a 32-candidate window after SQL filtering. This favors smoother transitions. Whether listeners prefer them is unmeasured.
+
+### Offline evaluation
+
+[MTG-Jamendo](https://github.com/MTG/mtg-jamendo-dataset) artist tags supply reference labels for 55,609 tracks. A deterministic artist split keeps 43,227 tracks for fitting and 12,382 for evaluation. Logistic models use genre and instrument tags only. Average precision (AP) summarizes retrieval of each annotated mood across thresholds. Missing tags are counted as negative and may be incomplete.
+
+| Mood | Tagged test tracks | Prevalence | AP |
+| --- | ---: | ---: | ---: |
+| happy | 162 | 0.01308 | 0.03645 |
+| sad | 178 | 0.01438 | 0.09353 |
+| relaxing | 359 | 0.02899 | 0.11368 |
+| party | 57 | 0.0046 | 0.05338 |
+
+All four models beat prevalence. Absolute AP is weak, so these models remain offline. Three [librosa audio examples](https://librosa.org/doc/latest/generated/librosa.util.example.html) exercised 200-dimensional [MusicNN](https://essentia.upf.edu/models.html) embeddings, cosine retrieval, voice and mood heads, loudness and tempo. Three examples validate execution only. Catalog-wide neural coverage, detailed vocal classes, listener Precision@10 and NDCG@10 remain unmeasured.
+
+The private test suite passed 15 tests locally. It recomputes AP from grouped held-out labels, checks model and dataset hashes, and tests constraints. Private GitHub Actions runs on pull requests or manual dispatch. Research dependencies stay off the free web instance.
+
 ## Experiment 09 · Private catalog on Render Free
 
 6 of ten returned tracks. Median click-to-result across all outcomes was 1944.5 ms with NVIDIA selected, 173.5 ms on repeat and 224.5 ms with rules alone. The median for the 6 nonempty first requests was 3347.5 ms. The first catalog implementation took 6439 ms across all prompts. The old 65-track sample returned five mixes. Catalog size, filtering and ranking all changed, so these are descriptive comparisons.

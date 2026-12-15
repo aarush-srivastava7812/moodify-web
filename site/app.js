@@ -391,7 +391,7 @@ function lab(){
   }
   queries[0].click()
   const count=tag=>catalog.filter(s=>s.tags.includes(tag)).length
-  $('#size').textContent='97,267'
+  $('#size').textContent='97,268'
 
   for(const i of [0,28,36,17,24,8]){
     const art=el('img','')
@@ -460,7 +460,7 @@ for(const [label,copy] of [
 }
 $('.stages button').click()
 try{
- const {libraryRun}=await (await fetch('./replay.json?v=library10')).json()
+ const {libraryRun}=await (await fetch('./replay.json?v=p0bench1')).json()
  const {after,repeat,rules,checks}=libraryRun
  const seconds=ms=>(ms/1000).toFixed(2)+' s'
  function median(rows){
