@@ -460,7 +460,7 @@ for(const [label,copy] of [
 }
 $('.stages button').click()
 try{
- const {libraryRun}=await (await fetch('./replay.json?v=p0bench1')).json()
+ const {libraryRun}=await (await fetch('./replay.json?v=p0bench2')).json()
  const {after,repeat,rules,checks}=libraryRun
  const seconds=ms=>(ms/1000).toFixed(2)+' s'
  function median(rows){
@@ -469,7 +469,7 @@ try{
    return seconds(sorted.length%2?sorted[i]:(sorted[i-1]+sorted[i])/2)
  }
  const ranked=after.filter(r=>r.count>0).length
- $('#verdict').textContent='Catalog · '+ranked+' of 10 returned songs with NVIDIA selected. Median '+median(after)+' including clarifications. Rules only '+median(rules)+'. Repeat '+median(repeat)+'. Nonempty mixes took '+median(after.filter(r=>r.count))+' at the median. Unsupported filters can stop a request before inference.'
+ $('#verdict').textContent='Catalog · '+ranked+' of 10 returned songs with NVIDIA selected. Median '+median(after)+' including errors. Rules only '+median(rules)+'. Repeat '+median(repeat)+'. Nonempty mixes took '+median(after.filter(r=>r.count))+' at the median. One NVIDIA error recovered on repeat. Four requests rely on a small editorial pool.'
  const examples=el('div','')
  examples.className='controls'
  examples.append(el('h3','Live API · Median of five requests without NVIDIA'))
@@ -484,7 +484,7 @@ try{
    const status=r.count?r.count+' songs':r.status===422?'Clarify':r.status===200?'Empty':'Error'
    row.append(el('span',String(i+1).padStart(2,'0')+'   '+r.name),el('span',status),el('span',seconds(r.ms)))
    row.append(el('small','Rules '+seconds(rules[i].ms)+' · Repeat '+seconds(repeat[i].ms)))
-   row.append(el('small',r.top.join(' · ')||r.detail||'No eligible tracks'))
+   row.append(el('small',r.top.join(' · ')||(r.detail||'No eligible tracks')+ (repeat[i].count ? ' Repeat · '+repeat[i].top.join(' · ') : '')))
    if(r.notes?.length)row.append(el('small',r.notes.join(' ')))
    $('#runs').append(row)
  }

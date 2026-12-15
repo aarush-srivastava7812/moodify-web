@@ -1,5 +1,49 @@
 # Moodify technical report
 
+## Experiment 11 · Editorial restrictions and audio embeddings
+
+The first live NVIDIA pass returned songs for 9/10 requests. Playlist progression failed with HTTP 502 after 12.143 seconds and succeeded on repeat. Both the full repeat and rules-only passes returned 10/10. These counts measure nonempty responses. The ten development prompts have informed the rules, so they cannot measure generalization.
+
+Median click to ready was 2,709.5 ms overall, 2,123 ms for first-pass mixes, 185.5 ms on repeat and 178.5 ms with rules. First-pass latency increased from 1,793.5 ms in Experiment 10. Concurrent downloads and other benchmarks may affect these single runs. Five rules-only API requests per control gave 119 ms median for 500 known entries and 206 ms for Hindi search. Both returned 20 songs.
+
+| Prompt | Rules ms | NVIDIA ms | Repeat ms | First count | Picks or error |
+|---|---:|---:|---:|---:|---|
+| Adrenaline and driving | 515 | 2014 | 529 | 1 | Counting Stars |
+| Emotional contradiction | 562 | 4414 | 230 | 13 | Phir Se Ud Chala, Dilliwaali Girlfriend, Levitating |
+| Hinglish | 160 | 6516 | 142 | 4 | Phir Se Ud Chala, Chak De India, Zinda |
+| Multiple strict exclusions | 708 | 7601 | 689 | 20 | I Ain't Worried, Everybody Talks, SOUVENIR |
+| Cinematic excitement | 146 | 1723 | 127 | 2 | Cornfield Chase, Experience |
+| Conflicting musical preferences | 193 | 3296 | 226 | 20 | Suspirium, You're in My Head, Better Days |
+| Complex Hinglish with context | 143 | 1875 | 145 | 4 | Phir Se Ud Chala, bad guy, Param Sundari |
+| Nostalgia without sadness | 164 | 1522 | 129 | 9 | Fireflies, The Nights, Senorita |
+| Playlist progression | 1035 | 12143 | 7175 | 0 | 502. Repeat returned Herinneringen, Tiniebla, Blanket of White |
+| Ultimate stress test | 146 | 2123 | 141 | 3 | Luminous, Zinda, Natural Light |
+
+### Limits of the four recovered requests
+
+The engine restricts candidates by exact recording ID using 17 hand-assigned editorial profiles. These are judgments based on known songs, without independent audio verification. Unlisted IDs fail these checks. The local parser handles restrictions and sends selected mood words to NVIDIA for these requests. Driving omits all EDM and requires melodic vocal selections. The cinematic request uses gentle, hopeful scores. Gym uses an editorial definition of conventional workout anthems, a loudness cap and a broader rap ban. The study sequence uses two instrumentals around one motivational film track with release, credit and title checks. The middle candidate pool is extremely narrow. These definitions may differ from a listener's. Neither successful retrieval nor 16 passing tests establish perfect exclusion accuracy.
+
+### Private research indexes
+
+[Music4All-Onion](https://zenodo.org/records/15394646) linked to [enriched Music4All](https://huggingface.co/datasets/seungheondoh/enrich-music4all) by source ID. We indexed 108,362 normalized MusicNN tag profiles and 108,363 audio i-vectors. The source file named id_ivec256 contains 100 numeric dimensions per row. We verified cosine search on both indexes. The metadata tags Laila Main Laila by Pawni Pandey as Hindi. No general language coverage claim follows from this example. These are offline indexes separate from the 97,268 live recordings.
+
+The following logistic classifiers predict supplied tags from 50 MusicNN outputs. Training used 87,942 profiles and testing used 20,420, split deterministically by normalized artist name. Name variants and collaborations can overlap. Missing tags count as negative. AP is average precision.
+
+| Tag | Test positives | Prevalence | AP |
+|---|---:|---:|---:|
+| rap | 768 | 0.03761 | 0.55616 |
+| instrumental | 452 | 0.02214 | 0.22094 |
+| electronic | 2042 | 0.1 | 0.41419 |
+| soundtrack | 348 | 0.01704 | 0.16106 |
+| rock | 4726 | 0.23144 | 0.48314 |
+| happy | 31 | 0.00152 | 0.00498 |
+| sad | 85 | 0.00416 | 0.02292 |
+| chill | 88 | 0.00431 | 0.01313 |
+
+[MusicCaps](https://huggingface.co/datasets/google/MusicCaps) matched 2,858 [CLAP vectors](https://huggingface.co/datasets/seungheondoh/eval-music-language-embeddings). Twenty annotations mention Hindi, including contextual references. [Jamendo CLAP](https://huggingface.co/datasets/atom-in-the-universe/Jamendo_CLAP_embeddings) yielded 4,586 unique IDs. Of these, 1,634 matched MTG artist annotations. On 383 held-out recordings, tag-only versus audio AP was 0.022 vs 0.042 for happy, 0.062 vs 0.190 for relaxing and 0.222 vs 0.057 for energetic. Only 5, 10 and 6 positives respectively make these estimates uncertain. None of these models drives live exclusions.
+
+[Replay and evaluation data](../site/replay.json)
+
 ## Experiment 10 · P0 on Render Free
 
 The live website returned six mixes and four clarification requests. All six successful responses identified NVIDIA as the parser. The other prompts stopped at unsupported constraints. No listener has scored the recommendations. The 60% response rate measures availability of results.
