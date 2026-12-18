@@ -4,7 +4,7 @@
 
 ## What changed
 
-The main form keeps source selection and mood entry together. The catalog now searches names, artists and tags. The results include artist credits, search links and an edit action. The mobile layout prioritizes the form over decorative art. Local fonts and an original illustrated sleeve avoid runtime font and image services. The longer mood field supports 1,000 characters in both editions. The longest fixture needs 550.
+The main form keeps source selection and mood entry together. The catalog now searches names, artists and tags. The results include artist credits, CSV export and an edit action. The mobile layout prioritizes the form over decorative art. Local fonts and an original illustrated sleeve avoid runtime font and image services. The longer mood field supports 1,000 characters in both editions. The longest fixture needs 550.
 
 [Previous desktop](https://github.com/aarush-srivastava7812/moodify-web/blob/b17651f/report/desktop.png) · [Current desktop](desktop.png) · [Mobile](mobile.png) · [Mix results](results.png)
 

@@ -4,7 +4,7 @@
 
 The 17 manually selected profiles were removed. The live service now uses precomputed classifier scores for eligible candidates with a unique normalized Music4All title and artist match. It keeps existing numeric profiles and other catalog annotations. A metadata match can conflate releases. Model scores affect ordering only.
 
-The catalog grew from 97,268 to 100,771 recordings. [Indian multilingual track features](https://www.kaggle.com/datasets/gauthamvijayaraj/spotify-tracks-dataset-updated-every-week) supplied 5,740 Hindi-labeled IDs before filtering and deduplication. The resulting index has 4,274 Hindi labels versus 543 previously, plus 2,257 separate metadata IDs. These are audio descriptors, not waveforms. A language tag may describe a film album containing instrumentals. None of the 11,081 model matches has a Hindi label.
+The catalog grew from 97,268 to 100,771 recordings. Gautham Vijayaraj’s multilingual track features supplied 5,740 Hindi-labeled IDs before filtering and deduplication. The resulting index has 4,274 Hindi labels versus 543 previously, plus 2,257 separate metadata IDs. These are audio descriptors, not waveforms. A language tag may describe a film album containing instrumentals. None of the 11,081 model matches has a Hindi label.
 
 ### Live replay
 
@@ -166,7 +166,7 @@ The private test suite passed 15 tests locally. It recomputes AP from grouped he
 
 Chrome ran the ten original prompts sequentially in Catalog mode on the live website. Each column is one pass with the service awake. Unsupported filters can trigger clarification before a model call. Repeats can reuse cached parses. Timing ends when the submit button is enabled. The sample is too small for general latency claims. Counts do not measure relevance. [Raw runs](../site/replay.json) include the initial catalog revision.
 
-The private SQLite index is 23.9 MB with 97,267 distinct track IDs. Duplicate releases may remain. Of these, 537 have Hindi language metadata and 33,670 have album dates. Sources include the [Spotify Tracks dataset](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset), [1.2M Songs](https://www.kaggle.com/datasets/rodolfofigueroa/spotify-12m-songs) and a local popular_tracks metadata file joined by ID. The original publisher of the metadata file was not confirmed.
+The private SQLite index is 23.9 MB with 97,267 distinct track IDs. Duplicate releases may remain. Of these, 537 have Hindi language metadata and 33,670 have album dates. Sources include the track datasets by Maharshi Pandya and Rodolfo Figueroa and a local popular_tracks metadata file joined by ID. The original publisher of the metadata file was not confirmed.
 
 Thirteen heuristic mood scores combine energy, valence, tempo, acousticness, speechiness, instrumentalness and danceability. Exact editorial matches can raise corresponding scores. Genre labels come from source metadata where available. Instrumental filtering uses a 0.85 threshold. The breakup filter uses a small reviewed subset. Unknown release dates cannot satisfy a hard range. No new waveform model was trained.
 
@@ -214,7 +214,7 @@ Local FastAPI TestClient, two concurrent workers, 65 editorial songs, one timed 
 
 ## Experiment 06 · Private ranker over local HTTP
 
-Run node tests/api.mjs with the companion server on port 8765. The harness uses the same 65 editorial titles for every request, discards one warm-up round and records five client round trips including JSON decoding. [Raw samples](../site/replay.json) include the first three recommendations for each successful query. These timings exclude rendering and external providers. No NVIDIA or Spotify calls were made.
+Run node tests/api.mjs with the companion server on port 8765. The harness uses the same 65 editorial titles for every request, discards one warm-up round and records five client round trips including JSON decoding. [Raw samples](../site/replay.json) include the first three recommendations for each successful query. These timings exclude rendering and external providers. No NVIDIA calls were made.
 
 All ten [original prompts](../tests/complex.json) required clarification. No complex prompt produced a playlist. Five simpler controls returned matches. Neither response status nor latency measures musical relevance.
 
@@ -270,7 +270,7 @@ Chrome checks at 1280 and 375 pixels covered catalog scrolling, multiple and sin
 
 ## System boundary
 
-The static edition reads files with the browser File API. It normalizes case, punctuation and Unicode, builds a title index, checks optional artist credits and drops ambiguous matches. Ranking operates on the intersection of the imported list and the sample catalog. The browser keeps no saved account or upload history. Clicking a search link sends that title and artist to Spotify.
+The static edition reads files with the browser File API. It normalizes case, punctuation and Unicode, builds a title index, checks optional artist credits and drops ambiguous matches. Ranking operates on the intersection of the imported list and the sample catalog. The browser keeps no saved account or upload history.
 
 The service edition uses the same interface. It sends recognized titles and the prompt to a same-origin ranking endpoint. Server-side parsing and scoring remain private. The service is tested locally and is not required by the hosted demo.
 

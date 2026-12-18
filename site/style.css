@@ -328,7 +328,6 @@ dialog:has(.catalog) .top{position:static;flex:none}
 .shelves button:hover,.tools button:hover{background:#eae5da;transform:translateY(-2px)}
 .shelves button[aria-pressed=true],.tools button[aria-pressed=true]{background:#191816;color:white}
 .tools button{border:1px solid #d8d2c5}
-#spotify{margin-left:auto;color:#146039}
 #engine{font-size:13px;color:#645e55;margin-bottom:12px}
 .idea{width:100%;border-bottom:1px solid #ded9ce;border-radius:0;padding:15px 8px;text-align:left}
 .idea:hover{background:#f5eee3}
@@ -349,7 +348,6 @@ dialog:has(.catalog) .top{position:static;flex:none}
  .shelves,.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
  .tools{grid-template-columns:1fr 1fr}
  .shelves button,.tools button,.stages button{padding:0 6px;font-size:13px}
- #spotify{margin:0}
  #runs>div{grid-template-columns:1fr auto;font-size:13px}
  #runs span:first-child{grid-column:1/-1}
 }

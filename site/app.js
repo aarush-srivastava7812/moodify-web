@@ -112,7 +112,6 @@ function choices(title,entries,append=false){
 $('#excludeMenu').onclick=()=>choices('Leave out…',[['Genre','no rap'],['Vocals','no instrumental'],['Artist','no artist "Coldplay"'],['Title','no title "Yellow"'],['Genre','no edm'],['Mood','no sad']],true)
 $('#ideas').onclick=()=>choices('Start with a prompt',[
  ['Night run','Fast and groovy, no rap'],['Film score','Cinematic and dreamy, only instrumental'],['Hinglish','Sukoon wale Hindi gaane'],['Throwback','Nostalgic and happy, no artist "Coldplay"'],['Late night','Calm and dreamy, no title "Yellow"'],['Two rules','Energetic and pop, no rap, no instrumental']])
-$('#spotify').onclick=()=>show('Listen on Spotify',[el('p','Make a mix, then select a song title to search Spotify by song and artist. You can also save the whole list as CSV.'),el('p','Account sync, playlist links and queue controls are unavailable here. Paste titles and artists or upload an exported track list instead.')])
 
 $('#surprise').onclick=()=>{
   const options=['Fast and happy','Dreamy and romantic','Energetic, no rap','Calm and nostalgic','Sukoon wale Hindi gaane','Uplifting and happy','Sad and slow'].filter(q=>q!==$('#mood').value)
@@ -135,26 +134,21 @@ $('#help').onclick=()=>show('How it works',[
   el('p','Try “happy and romantic” or “sukoon wale Hindi gaane”. This demo matches simple tags. Catalog mode estimates moods from numeric audio features and returns up to 20 songs. Put exclusions last, like energetic, no rap or calm, no artist "Coldplay". Exclude a song with no title "Yellow".'),
   el('p','Tags: '+[...new Set(catalog.flatMap(s=>s.tags))].sort().join(', ')),
   el('h3','3. Take your mix'),
-  el('p','Select a title to search Spotify or export a CSV. Unknown tracks and songs with unverified restrictions stay out of your mix.'),
+  el('p','Export your mix as a CSV. Unknown tracks and songs with unverified restrictions stay out of your mix.'),
   el('p',remote?'Titles, artists and your mood go to Render. With NVIDIA selected, mood text also goes to NVIDIA.':'Your list and mood stay in this browser.')
 ])
-function track(s,link=false){
+function track(s,showTags=false){
   const row=el('li',''), art=el('img',''), copy=el('div','')
   art.className='art'
   art.alt=''
   art.loading='lazy'
   art.src=s.cover
   copy.className='track'
-  const title=el(link?'a':'strong',s.title+(link?' ↗':''))
-  if(link){
-    title.href=s.track_id?'https://open.spotify.com/track/'+s.track_id:'https://open.spotify.com/search/'+encodeURIComponent(s.title+' '+s.artist)
-    title.target='_blank'
-    title.rel='noopener noreferrer'
-    title.setAttribute('aria-label',(s.track_id?'Open Spotify for ':'Search Spotify for ')+s.title+' by '+s.artist+' in a new tab')
-  }
+  const title=el('strong',s.title)
   copy.append(title,el('span',s.artist+(s.bpm?' · '+s.bpm+' BPM':'')))
   row.append(art,copy)
-  if(link){
+  if(showTags){
+    row.tabIndex=-1
     const tags=el('span',s.tags.filter(t=>!['sung','english','hindi'].includes(t)).slice(0,3).join(' · '))
     tags.className='tags'
     row.append(tags)
@@ -224,7 +218,7 @@ function revealMix(){
     card.setAttribute('aria-label','Jump to '+song.title)
     card.onclick=()=>{
       const row=rows[i]
-      row.querySelector('a').focus({preventScroll:true})
+      row.focus({preventScroll:true})
       row.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'center'})
       if(!reduce.matches)row.animate([{background:'#ffdfac'},{background:'transparent'}],{duration:1200})
     }

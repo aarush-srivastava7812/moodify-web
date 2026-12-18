@@ -8,7 +8,7 @@
 <title>Moodify — Find your groove</title>
 <link rel="icon" href="sleeve.svg">
 <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=p0bench3">
+<link rel="stylesheet" href="style.css?v=local4">
 </head>
 <body>
 <header>
@@ -20,7 +20,7 @@
     <div class="copy">
       <small><svg><use href="#wave"/></svg> <span id="headlineCount">65-song sample</span></small>
       <h1>Find your <em>groove.</em></h1>
-      <p>Pick a mood and filter songs from our catalog or your own list. Export the matches as a CSV or find them on Spotify.</p>
+      <p>Pick a mood and filter songs from our catalog or your own list. Export the matches as a CSV.</p>
       <div class="actions"><a class="chrome" href="#mixer">Try the mixer <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
     </div>
     <div class="carousel" aria-hidden="true">
@@ -38,7 +38,7 @@
       <button type="button" data-q="Happy and romantic"><img src="art/17.jpg" alt=""><span>In love</span></button>
       <button type="button" data-q="Dreamy and nostalgic"><img src="art/51.jpg" alt=""><span>After hours</span></button>
     </div>
-    <div class="tools"><button type="button" id="blend" aria-pressed="false">＋ Blend moods</button><button type="button" id="excludeMenu">Exclude…</button><button type="button" id="ideas">Prompt ideas</button><button type="button" id="spotify">Spotify ↗</button></div>
+    <div class="tools"><button type="button" id="blend" aria-pressed="false">＋ Blend moods</button><button type="button" id="excludeMenu">Exclude…</button><button type="button" id="ideas">Prompt ideas</button></div>
     <div class="composer">
       <div id="engine"></div><label id="aiOption" hidden><input type="checkbox" id="ai"> Use NVIDIA for complex moods · Sends your prompt to NVIDIA</label>
       <div class="source">
@@ -98,7 +98,7 @@
         </article>
         <article><small>01 / Lookup</small><h3>Match the list</h3><p>Clean up titles, check artist credits and remove duplicates. Unmatched entries stay separate.</p></article>
         <article><small>02 / Rules</small><h3>Filter the pool</h3><p>Apply title and artist exclusions. For a banned tag, keep only songs confirmed to be free of it.</p></article>
-        <article><small>03 / Ranking</small><h3>Order the mix</h3><p>Count matching tags and break ties by input order. Export to CSV or search Spotify.</p><a href="https://github.com/aarush-srivastava7812/moodify-web/blob/main/site/demo.mjs">Inspect the matching code ↗</a></article>
+        <article><small>03 / Ranking</small><h3>Order the mix</h3><p>Count matching tags and break ties by input order. Export to CSV.</p><a href="https://github.com/aarush-srivastava7812/moodify-web/blob/main/site/demo.mjs">Inspect the matching code ↗</a></article>
         <article class="research"><small>Beyond the demo · Research tools</small><h3>From audio to a playlist</h3><div class="stages"></div><p id="researchText"></p></article>
       </div>
       <div id="evaluation" class="grid" hidden>
@@ -135,5 +135,5 @@
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3q2 0 4 3l5 7q1 2 3 2h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 </defs></svg>
-<script type="module" src="app.js?v=p0bench3"></script>
+<script type="module" src="app.js?v=local4"></script>
 </body></html>
